@@ -1490,3 +1490,17 @@
 - 대화 캡처 — 이 세션은 격리 데스크톱(`exebox-*`) 환경이므로 Paseo 창 직접 촬영은 불가하며, 위 실제 요청 발췌로 기록하고 캡처 대기 상태를 유지한다.
 - 변경 파일 — `app/dist/assets/characters/gaza.webp`, `gaza-face.webp`, `pakistan.webp`, `pakistan-face.webp`, `app/dist/app.js`, `app/dist/index.html`, `screenshots/2026-11-28-portrait-framing-balance/`, `CHECKLIST.md`, `PROMPTS.md`.
 - 남은 항목 — 없음. 2026-11-28 추가 요청(“커밋 푸시 했다면 배포까지 진행해줘”)에 따라 `node app/sync-onischool.cjs`로 `onischool-release`에 6개 변경 파일 동기화·커밋·푸시(`78631ad`) 완료. https://onischool.net/anotherday/ 에서 `20261128-frame` 반영 및 라이브 PC 홈·목록·모바일 화면(`live-desktop.png`, `live-desktop-atlas.png`, `live-mobile.png`) 육안 확인 통과 — 히어로 앨범(코피·시오네·라마)과 캐릭터 목록 1·2행 배율 일치 확인. [라이브 홈](screenshots/2026-11-28-portrait-framing-balance/live-desktop.png) · [라이브 목록](screenshots/2026-11-28-portrait-framing-balance/live-desktop-atlas.png).
+
+## 2026-11-28-trailer-kofi-conti-v4
+
+- 실제 요청
+  - “"local-assets/video/trailer-v3-kofi.mp4" 영상을 분석하고 md에 맞게 제작되었는지, 실제 시청 시 어색하거나 안맞는 부분이 있으면 먼저 검토해줘. 그리고 나한테 질문해줘. … 서로 의견을 나누며 md를 수정하도록 하자”
+  - “코피가 나오고 다음 화면으로 전환될 때 너무 갑자기 전환돼. 그리고 캐릭터들이 등장할 때 마지막 화면처럼 섬네일 이미지가 이동하면서 등장하는게 좋아. … 캐릭터 컬러띠도 필요없는데 그것도 나와 있어.”
+  - “순서가 바껴야 해. 첫 문구가 나온 후 … 캐릭터들이 등장해서 우리는 오늘 누군가의 하루를 대신 살아봅니다 가 뜨는거야. … 주변사람과 ai로 대화한다는 문장은 어색해. … 질문이 있은 뒤 그 밑에 대답 선택지가 나오는 거지. … 시간을 더 줄여도 돼. … 웹앱에서는 이렇게 고릅니다. 라는 문구도 이상해. 당신의 선택이 코피의 하루를 어떻게 바꿀까요 식으로 … 처음부터 확대를 해서 시작해서 다 짤려. 무엇을 골라도 바뀌지 않은 어려운 씬은 싹 걷어내.”
+  - 질문 답변: 코피 영상 유지 / AI 대화는 선택 장면 안에 짧게 포함 / 사진 줄은 “다 안지나가도 돼. 마지막 화면에 나오는 것과 동일한 시간대로” / 선택 문구는 한 문장 / 선택은 AI 대화로 결정 / AI 조사도 전체 화면 / 상황 문장 “오늘은 수학 시험이 있는 날, 하지만 아빠가 밭일을 도와달라고 부탁합니다.”
+  - “궁금한 것을 물으면 ai가 답변하는 신 장면도 전체 캡쳐를 해서 보여줘야해. 그리고 ai가 답변하는데 여러개기 때문에 예시들을 간략하게 더 보여주면 돼.”
+- 영상 검토(Claude) — `ffmpeg`로 0.5초 간격 접촉 시트 9장과 원본 해상도 프레임 11장을 추출해 직접 확인(스크래치 폴더, 저장소 미포함). md와 다른 점: S2가 사진이 아닌 코피 영상, S4 답 칩 문구가 md와 다름(영상: “아빠, 오늘은 수학 시험이 있어서 걱정돼요.”), S13이 12명 중 6명 반만 보임. 시청상 문제: S7 위쪽 빈 회색 판, S7 “AI 연결을 하면…” 안내가 S4의 AI 대화와 어긋남, 확대 녹화 가장자리 잘림(“갤러ㄹ”, “이야기입니ㄷ”), S11 커서가 “수업 안내” 위에 머묾, S5+S6 글만 14초, S2→S3 사이 빈 화면, 82.7초 길이.
+- 앱 코드 확인 — `app/dist/app.js` `talkFoot`: AI가 연결되면 A/B 버튼을 숨기고 대화로 결정(“이렇게 하기로 할까요?” → “이렇게 정하기”). 그래서 선택 장면은 대화로 결정하는 흐름으로 녹화하기로 함. S13 사진 줄은 `compositions/finale.html`에서 5.5초 동안 `x: 0 → -140`.
+- 변경 — [video/TRAILER-PLAN-KOFI.md](video/TRAILER-PLAN-KOFI.md) 1~4절을 콘티 v4(72초, 10장면)로 다시 쓰고 v3.1 대비 변경표를 넣음. 5.4절 나레이션 초안을 v4 장면에 맞춤. [video/CHECKLIST.md](video/CHECKLIST.md) 37~46번, [video/README.md](video/README.md) 작업 링크 추가.
+- 검증 — 문서 전용 수정으로 앱 화면 전후 촬영 비대상. `git diff --check` 통과. 대화 캡처는 이 세션에서 Paseo 창 촬영을 하지 않아 캡처 대기 상태.
+- 남은 항목 — REC-K1(AI 대화 선택)·REC-K4(질문 세 개) 전체 화면 재녹화, REC-05~07 커서 위치 정리, `build-scenes.mjs`·compositions 반영 후 `trailer-v4-kofi.mp4` 렌더, 5절 오디오.
