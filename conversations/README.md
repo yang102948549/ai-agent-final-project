@@ -60,3 +60,7 @@ Paseo의 대화·코드 작업·실행 결과가 함께 보이는 실제 창을 
 ## 개선 판단·영상 제작 — 2026-11-27-paseo-worklog-review
 
 [PROMPTS.md의 확인 기록](../PROMPTS.md#2026-11-27-paseo-worklog-review). Paseo 3분할에서 과정 영상 프로토타입 제작, 영상 체크리스트 정리, 기록 지침 개선 대화를 함께 확인했다. 로컬 영상 소스는 `local-assets/conversations/2026-11-27-paseo-worklog-review/monitor-2.png`(1920×1080, 2026-11-27 22:28 KST). 오른쪽 패널에 이번 요청과 기록 개선 결과가 보인다. 공개 전 사용자 경로 가림 및 확대 가독성 검수가 필요해 공개 이미지는 선별하지 않았다.
+
+## 영상 수정 판단 — 2026-11-28-trailer-kofi-conti-v4
+
+[PROMPTS.md 기록](../PROMPTS.md#2026-11-28-trailer-kofi-conti-v4). v3.1 트레일러를 함께 보고 콘티 v4(69.5초)로 고친 대화와, 같은 콘티를 다른 에이전트가 구현·렌더한 칸이 Paseo 2분할에 나란히 보인다. ![콘티 v4 대화](../screenshots/conversations/2026-11-28-trailer-kofi-conti-v4/paseo-conti-v4-review.png)
