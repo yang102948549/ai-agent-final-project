@@ -1503,4 +1503,5 @@
 - 앱 코드 확인 — `app/dist/app.js` `talkFoot`: AI가 연결되면 A/B 버튼을 숨기고 대화로 결정(“이렇게 하기로 할까요?” → “이렇게 정하기”). 그래서 선택 장면은 대화로 결정하는 흐름으로 녹화하기로 함. S13 사진 줄은 `compositions/finale.html`에서 5.5초 동안 `x: 0 → -140`.
 - 변경 — [video/TRAILER-PLAN-KOFI.md](video/TRAILER-PLAN-KOFI.md) 1~4절을 콘티 v4(72초, 10장면)로 다시 쓰고 v3.1 대비 변경표를 넣음. 5.4절 나레이션 초안을 v4 장면에 맞춤. [video/CHECKLIST.md](video/CHECKLIST.md) 37~46번, [video/README.md](video/README.md) 작업 링크 추가.
 - 검증 — 문서 전용 수정으로 앱 화면 전후 촬영 비대상. `git diff --check` 통과. 대화 캡처는 이 세션에서 Paseo 창 촬영을 하지 않아 캡처 대기 상태.
+- 후속 요청 — “일단 커밋 푸시해줘” → `5512b83` 푸시. “s4너무 길어 3초로 수정. 그 뒤 md 푸시” → S4를 7초에서 3초로(상황 0.1초 → 질문 0.6초 → A 0.9초 → B 1.1초, 1.9초 머묾), 뒤 장면을 4초씩 당겨 전체 68초(2,040 frames). CHECKLIST 41·46번 수치 갱신.
 - 남은 항목 — REC-K1(AI 대화 선택)·REC-K4(질문 세 개) 전체 화면 재녹화, REC-05~07 커서 위치 정리, `build-scenes.mjs`·compositions 반영 후 `trailer-v4-kofi.mp4` 렌더, 5절 오디오.
