@@ -78,6 +78,7 @@ video/
 | 2026-11-28 | [trailer-kofi-polish-spec](../PROMPTS.md#2026-11-28-trailer-kofi-polish-spec) | B안 v3.1 개선 명세 반영 및 재제작(브라우저 자체 확대 녹화 `REC-K1~K4`, S11 전체 화면, S13 히어로 크기 페이드인/아웃, 12.59Mbps 렌더·검수) |
 | 2026-11-28 | [trailer-kofi-conti-v4](../PROMPTS.md#2026-11-28-trailer-kofi-conti-v4) | v3.1 시청 검토 후 B안 콘티 v4(69.5초)로 수정: 12명 사진 줄 먼저, 상황·선택지 한 장면, 전체 화면 AI 대화 선택, 돌아보기 삭제, AI 조사 질문 세 개 |
 | 2026-11-28 | [trailer-v4-kofi](../PROMPTS.md#2026-11-28-trailer-v4-kofi) | 트레일러 B안 콘티 v4(69.5초, 10개 장면) 전체 화면 앱 녹화(`REC-K1`·`REC-K4`·`REC-K5~K7`) 및 16M 고화질 렌더링(`trailer-v4-kofi.mp4`, 12.69Mbps) |
+| 2026-11-28 | [trailer-v4-narration-script](../PROMPTS.md#2026-11-28-trailer-v4-narration-script) | `trailer-v4-kofi.mp4`(69.5초) 실제 화면 동작 시각에 맞춘 시간대별 나레이션 대본(14개 클립, 41.3초 발화) 설계 |
 
 ### 기록과 자료가 놓이는 곳
 
