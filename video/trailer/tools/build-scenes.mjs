@@ -1,8 +1,8 @@
-// 트레일러 B안(코피, 82.7초 · 2,481f @ 30fps) 장면 파일 12개를 콘티 데이터로 만든다.
+// 트레일러 B안(코피) 콘티 v4 (69.5초 · 2,085f @ 30fps) 장면 파일 9개를 콘티 데이터로 만든다.
 // 콘티: video/TRAILER-PLAN-KOFI.md · 공통 규격: video/TRAILER-PLAN.md
-// opening.html은 직접 작성한 파일이라 여기서 덮어쓰지 않는다.
+// opening.html(S1)은 직접 작성한 파일이라 여기서 덮어쓰지 않는다.
 // 실행: node video/trailer/tools/build-scenes.mjs
-import { writeFileSync } from "node:fs";
+import { writeFileSync, rmSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const DIR = join(import.meta.dirname, "..", "compositions");
@@ -30,7 +30,7 @@ ${body}
 `;
 }
 
-// 12명 썸네일 데이터 (TRAILER-PLAN.md 4.2절)
+// 12명 데이터 (TRAILER-PLAN.md 4.2절)
 const CAST = [
   { id: "tuvalu", name: "시오네", country: "투발루", title: "바다가 가까워진 우리 집", color: "#1f7f7c" },
   { id: "pakistan", name: "아시프", country: "파키스탄", title: "쉴 수 없는 더운 하루", color: "#2d6b63" },
@@ -46,8 +46,48 @@ const CAST = [
   { id: "qatar", name: "람", country: "카타르", title: "일한 만큼 받을 수 있을까", color: "#66750f" },
 ];
 
-// ── S2. 코피 (4.0–9.3초, 5.3초) ──
-const PERSON_CSS = `    .panel { position: absolute; left: 1110px; top: 0; width: 810px; height: 1080px; overflow: hidden; }
+// 앱 히어로 앨범 첫 순서(app/design/hero-album.md): 루파·코피·시오네·라마·…
+const HERO_IDS = ["bangladesh", "ghana", "tuvalu", "gaza", "sudan", "congo", "afghanistan", "pakistan", "somalia", "haiti", "rohingya", "qatar"];
+const HERO = HERO_IDS.map((id) => CAST.find((c) => c.id === id));
+
+const HERO_CSS = `    .hero-window { position: absolute; left: 0; top: 84px; width: 1920px; height: 440px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+    .hero-track { display: flex; gap: 16px; padding-left: 60px; width: max-content; height: 440px; }
+    .hero-photo { position: relative; flex: none; width: 330px; height: 440px; overflow: hidden; background: #e6e4de; }
+    .hero-photo img { width: 330px; height: 440px; object-fit: cover; object-position: 50% 15%; display: block; }
+    .hero-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 44px 16px 14px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.65)); color: #ffffff; display: flex; flex-direction: column; gap: 2px; }
+    .hero-cap strong { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+    .hero-cap span { font-size: 16px; font-weight: 400; color: rgba(255, 255, 255, 0.88); }`;
+
+// ── S2. 12명 사진 줄 (4.0–9.5초, 5.5초) ──
+// S10 타이틀과 같은 히어로 크기 사진 줄(330×440)이 페이드인하며 흐르고, 아래 타이틀 자리에 소개 문장이 뜬다.
+{
+  const dur = 5.5;
+  const CSS = `${HERO_CSS}
+    .copy-box { position: absolute; left: 110px; top: 640px; width: 1700px; text-align: center; }
+    .copy { font-size: 52px; font-weight: 600; color: #111111; letter-spacing: -0.03em; line-height: 1.3; word-break: keep-all; }`;
+  const photos = HERO.map((c) => `        <figure class="hero-photo">
+          <img src="assets/cast/${c.id}.jpg" alt="${c.name}" />
+          <figcaption class="hero-cap"><strong>${c.name}</strong><span>${c.country}</span></figcaption>
+        </figure>`).join("\n");
+  const body = `    <div id="cast-hero" class="clip hero-window" data-hold data-start="0" data-duration="${dur}" data-track-index="0">
+      <div id="cast-track" class="hero-track" data-layout-allow-overflow>
+${photos}
+      </div>
+    </div>
+    <div id="cast-box" class="clip copy-box" data-hold data-start="0" data-duration="${dur}" data-track-index="1">
+      <p id="cast-cap" class="copy">우리는 오늘 누군가의 하루를 대신 살아 봅니다.</p>
+    </div>`;
+  const tw = [
+    `tl.fromTo("#cast-hero", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 0);`,
+    `tl.fromTo("#cast-track", { x: 0 }, { x: -140, duration: ${dur}, ease: "none" }, 0);`,
+    IN("#cast-cap", 0.5),
+  ];
+  writeFileSync(join(DIR, "cast.html"), file("cast", dur, CSS, body, tw));
+}
+
+// ── 인물 컷 공통 (S3 코피, S9 시오네) ──
+const PERSON_CSS = `    .stage { position: absolute; inset: 0; background: #f4f3ef; }
+    .panel { position: absolute; left: 1110px; top: 0; width: 810px; height: 1080px; overflow: hidden; }
     .kb { position: absolute; left: 0; top: 0; width: 810px; height: 1080px; transform-origin: 50% 40%; }
     .media { position: absolute; left: 0; top: 0; width: 810px; height: 1080px; object-fit: cover; }
     .text { position: absolute; left: 110px; top: 0; width: 900px; height: 1080px; display: flex; flex-direction: column; justify-content: center; }
@@ -58,156 +98,96 @@ const PERSON_CSS = `    .panel { position: absolute; left: 1110px; top: 0; width
     .close-l2 { margin-top: 8px; }
     .band { display: block; width: 72px; height: 5px; margin-top: 34px; transform-origin: 0 50%; }`;
 
+// ── S3. 코피 (9.5–14.8초, 앞 0.6초 S2와 크로스페이드 + 뒤 0.6초 S4와 크로스페이드 → data-start="8.9" data-duration="5.9") ──
 {
-  const dur = 5.3;
-  const body = `    <div id="kofi-panel" class="panel">
-      <div id="kofi-kb" class="kb" data-layout-allow-overflow>
-        <video id="kofi-media" class="clip media" data-start="0" data-duration="${dur}" data-track-index="0" src="assets/clips/07-ghana.mp4" muted playsinline></video>
+  const dur = 5.9;
+  const body = `    <div id="kofi-stage" class="stage">
+      <div id="kofi-panel" class="panel">
+        <div id="kofi-kb" class="kb" data-layout-allow-overflow>
+          <video id="kofi-media" class="clip media" data-start="0" data-duration="${dur}" data-track-index="0" src="assets/clips/07-ghana.mp4" muted playsinline></video>
+        </div>
       </div>
-    </div>
-    <div id="kofi-text" class="clip text" data-start="0" data-duration="${dur}" data-track-index="1">
-      <p id="kofi-place" class="place">가나 카카오 마을</p>
-      <p id="kofi-line" class="line">열세 살 코피는 카카오 밭과 교실 사이에서 하루를 고민합니다.</p>
-      <i id="kofi-band" class="band" style="background:#86552a"></i>
+      <div id="kofi-text" class="clip text" data-start="0" data-duration="${dur}" data-track-index="1">
+        <p id="kofi-place" class="place">가나 카카오 마을</p>
+        <p id="kofi-line" class="line">열세 살 코피는 카카오 밭과 교실 사이에서 하루를 고민합니다.</p>
+        <i id="kofi-band" class="band" style="background:#86552a"></i>
+      </div>
     </div>`;
   const tw = [
-    `tl.fromTo("#kofi-panel", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.inOut" }, 0);`,
+    `tl.fromTo("#kofi-stage", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 0);`,
     `tl.fromTo("#kofi-kb", { scale: 1 }, { scale: 1.02, duration: ${dur}, ease: "none" }, 0);`,
     IN("#kofi-place", 0.4),
     IN("#kofi-line", 0.5),
     `tl.fromTo("#kofi-band", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 0.55);`,
-    `tl.to(["#kofi-place", "#kofi-line", "#kofi-band"], { opacity: 0, duration: 0.22, ease: "power2.in" }, 5.0);`,
+    // 나갈 때 글만 먼저 사라지지 않고 글과 영상(stage 전체)이 함께 0.6초 동안 S4로 크로스페이드
+    `tl.to("#kofi-stage", { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 5.3);`,
   ];
-  writeFileSync(join(DIR, "kofi.html"), file("kofi", dur, PERSON_CSS, body, tw));
+  writeFileSync(join(DIR, "kofi.html"), file("kofi", dur, PERSON_CSS, body, tw, { bg: "transparent" }));
 }
 
-// ── S3. 12명 썸네일 (9.3–14.8초, 5.5초) → 끝에서 코피만 남음 ──
+// ── S4. 상황·질문·선택지 (14.8–19.3초, 4.5초 + 앞 0.6초 S3 아래 깔림 = 5.1초, data-start="14.2") ──
 {
-  const dur = 5.5;
-  const CSS = `    .cap { position: absolute; left: 110px; top: 64px; width: 1700px; font-size: 44px; font-weight: 600; color: #111111; letter-spacing: -0.03em; line-height: 1.2; }
-    .grid { position: absolute; left: 110px; top: 148px; width: 1700px; display: grid; grid-template-columns: repeat(6, 266px); column-gap: 20px; row-gap: 28px; }
-    .card { width: 266px; }
-    .thumb-wrap { position: relative; width: 266px; height: 260px; overflow: hidden; background: #e6e4de; }
-    .thumb-wrap.is-kofi { box-sizing: border-box; }
-    .thumb { width: 266px; height: 260px; object-fit: cover; object-position: 50% 15%; display: block; }
-    .kofi-ring { position: absolute; inset: 0; border: 3px solid #86552a; pointer-events: none; opacity: 0; }
-    .bar { height: 4px; width: 100%; }
-    .who { margin-top: 10px; font-size: 22px; font-weight: 600; color: #111111; letter-spacing: -0.02em; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sit { margin-top: 4px; font-size: 20px; font-weight: 400; color: #5c5c5c; letter-spacing: -0.015em; line-height: 1.3; word-break: keep-all; }`;
-  const cards = CAST.map((c, i) => `      <div id="cast-c${i}" class="card${c.id === "ghana" ? " kofi-card" : " other-card"}">
-        <div class="thumb-wrap${c.id === "ghana" ? " is-kofi" : ""}">
-          <img class="thumb" src="assets/cast/${c.id}.jpg" alt="${c.name}" />
-          ${c.id === "ghana" ? `<div id="cast-kofi-ring" class="kofi-ring"></div>` : ""}
-        </div>
-        <div class="bar" style="background:${c.color}"></div>
-        <p class="who">${c.name} · ${c.country}</p>
-        <p class="sit">${c.title}</p>
-      </div>`).join("\n");
-  const body = `    <p id="cast-cap" class="clip cap" data-hold data-start="0" data-duration="${dur}" data-track-index="1">우리는 오늘 누군가의 하루를 대신 살아 봅니다.</p>
-    <div id="cast-grid" class="clip grid" data-hold data-start="0" data-duration="${dur}" data-track-index="0">
-${cards}
-    </div>`;
-  const tw = [
-    IN("#cast-cap", 0.4),
-    ...CAST.map((_, i) => `tl.fromTo("#cast-c${i}", { opacity: 0 }, { opacity: 1, duration: 0.24, ease: "power2.out" }, ${r(0.4 + i * 0.08)});`),
-    `tl.to(".other-card", { opacity: 0.28, duration: 0.5, ease: "power2.inOut" }, 4.7);`,
-    `tl.to("#cast-kofi-ring", { opacity: 1, duration: 0.4, ease: "power2.out" }, 4.7);`,
-    OUT("#cast-cap", 5.25),
-  ];
-  writeFileSync(join(DIR, "cast.html"), file("cast", dur, CSS, body, tw));
-}
-
-// ── 글 카드 공통 (S5 상황, S6 선택지) ──
-const CARD_CSS = `    .wrap { position: absolute; left: 110px; top: 0; width: 1700px; height: 1080px; display: flex; flex-direction: column; justify-content: center; }
-    .eyebrow { font-size: 32px; font-weight: 500; color: #5c5c5c; letter-spacing: -0.01em; line-height: 1.3; }
-    .headline { font-size: 52px; font-weight: 600; color: #111111; letter-spacing: -0.03em; line-height: 1.38; margin-top: 26px; word-break: keep-all; max-width: 1480px; }
-    .band { display: block; width: 72px; height: 5px; margin-top: 34px; background: #86552a; transform-origin: 0 50%; }
-    .opts { margin-top: 48px; display: flex; flex-direction: column; gap: 24px; max-width: 1480px; }
-    .opt { display: flex; align-items: center; gap: 24px; padding: 26px 32px; background: #ffffff; border: 1px solid #dcdad3; border-radius: 14px; }
+  const dur = 5.1;
+  // S3 크로스페이드(14.2~14.8s)가 시작될 때 첫 상황 문장이 이미 함께 떠올라 빈 화면 없이 자연스럽게 디졸브되게 함
+  const FADE = (sel, t) => `tl.fromTo("${sel}", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, ${r(t)});`;
+  const CSS = `    .wrap { position: absolute; left: 110px; top: 0; width: 1700px; height: 1080px; display: flex; flex-direction: column; justify-content: center; }
+    .sit { font-size: 46px; font-weight: 600; color: #111111; letter-spacing: -0.03em; line-height: 1.36; word-break: keep-all; max-width: 1560px; }
+    .q { font-size: 50px; font-weight: 700; color: #111111; letter-spacing: -0.03em; line-height: 1.34; margin-top: 30px; word-break: keep-all; }
+    .opts { margin-top: 38px; display: flex; flex-direction: column; gap: 20px; max-width: 1520px; }
+    .opt { display: flex; align-items: center; gap: 24px; padding: 24px 30px; background: #ffffff; border: 1px solid #dcdad3; border-radius: 14px; }
     .badge { flex: 0 0 52px; height: 52px; border-radius: 10px; background: #86552a; color: #ffffff; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-    .opt-text { font-size: 40px; font-weight: 500; color: #111111; letter-spacing: -0.025em; line-height: 1.35; word-break: keep-all; }`;
-
-// S5. 상황 한 문장 (21.8–28.0초, 6.2초)
-{
-  const dur = 6.2;
+    .opt-text { font-size: 38px; font-weight: 500; color: #111111; letter-spacing: -0.025em; line-height: 1.35; word-break: keep-all; }
+    .band { display: block; width: 72px; height: 5px; margin-top: 34px; background: #86552a; transform-origin: 0 50%; }`;
   const body = `    <div id="sit-wrap" class="clip wrap" data-hold data-start="0" data-duration="${dur}" data-track-index="0">
-      <p id="sit-eye" class="eyebrow">코피의 아침</p>
-      <p id="sit-head" class="headline">일손이 모자란 아빠는 밭에 같이 가자고 하고, 오늘은 수학 시험 날입니다.</p>
+      <p id="sit-line" class="sit">오늘은 수학 시험이 있는 날, 하지만 아빠가 밭일을 도와달라고 부탁합니다.</p>
+      <p id="sit-q" class="q">당신이라면 어떤 선택을 하시겠습니까?</p>
+      <div class="opts">
+        <div id="sit-a" class="opt"><span class="badge">A</span><p class="opt-text">아빠를 따라 밭에 간다</p></div>
+        <div id="sit-b" class="opt"><span class="badge">B</span><p class="opt-text">“학교에 갈게요. 대신 저녁에 집안일을 다 할게요.”</p></div>
+      </div>
       <i id="sit-band" class="band"></i>
     </div>`;
   const tw = [
-    IN("#sit-eye", 0.3),
-    IN("#sit-head", 0.4),
-    `tl.fromTo("#sit-band", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 0.5);`,
-    `tl.to(["#sit-eye", "#sit-head", "#sit-band"], { opacity: 0, duration: 0.22, ease: "power2.in" }, 5.95);`,
+    FADE("#sit-line", 0.25),
+    FADE("#sit-q", 1.6),
+    FADE("#sit-a", 2.0),
+    FADE("#sit-b", 2.3),
+    `tl.fromTo("#sit-band", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, 2.35);`,
+    `tl.to(["#sit-line", "#sit-q", "#sit-a", "#sit-b", "#sit-band"], { opacity: 0, duration: 0.2, ease: "power2.in" }, ${r(dur - 0.22)});`,
   ];
-  writeFileSync(join(DIR, "situation.html"), file("situation", dur, CARD_CSS, body, tw));
+  writeFileSync(join(DIR, "situation.html"), file("situation", dur, CSS, body, tw));
 }
 
-// S6. 선택지 (28.0–36.0초, 8.0초)
-{
-  const dur = 8.0;
-  const body = `    <div id="opt-wrap" class="clip wrap" data-hold data-start="0" data-duration="${dur}" data-track-index="0">
-      <p id="opt-q" class="headline" style="margin-top:0">당신이라면 어떤 선택을 하시겠습니까?</p>
-      <div class="opts">
-        <div id="opt-a" class="opt"><span class="badge">A</span><p class="opt-text">아빠를 따라 밭에 간다</p></div>
-        <div id="opt-b" class="opt"><span class="badge">B</span><p class="opt-text">“학교에 갈게요. 대신 저녁에 집안일을 다 할게요.”</p></div>
-      </div>
-    </div>`;
-  const tw = [
-    IN("#opt-q", 0.3),
-    IN("#opt-a", 0.9),
-    IN("#opt-b", 1.4),
-    `tl.to(["#opt-q", "#opt-a", "#opt-b"], { opacity: 0, duration: 0.22, ease: "power2.in" }, 7.75);`,
-  ];
-  writeFileSync(join(DIR, "options.html"), file("options", dur, CARD_CSS, body, tw));
-}
-
-// ── 앱 장면 공통 (S4, S7, S8, S9, S11): 위 문장 + 아래 1392×870 앱 틀 (scale: 1 1:1 매핑) ──
+// ── 앱 장면 공통 (S5 웹앱에서 고르기, S6 질문과 AI 조사, S8 세 가지 글): 위 문장 + 아래 1392×870 전체 화면 앱 틀 (scale: 1) ──
 const APP_CSS = `    .frame { position: absolute; left: 264px; top: 170px; width: 1392px; height: 870px; overflow: hidden; background: #ffffff; outline: 1px solid #dcdad3; box-shadow: 0 12px 32px rgba(17, 17, 17, 0.08); }
     .layer { position: absolute; inset: 0; }
     .rec { position: absolute; left: 0; top: 0; width: 1392px; height: 870px; object-fit: cover; }
     .cap { position: absolute; left: 264px; top: 82px; width: 1392px; font-size: 44px; font-weight: 600; color: #111111; letter-spacing: -0.03em; line-height: 1.2; white-space: nowrap; }`;
 
-// REC-K1~K4는 record-app.mjs에서 HTML/브라우저 자체를 확대하며 2880×1800 PNG로 녹화했으므로
-// HyperFrames에서는 CSS transform scale 없이 1:1 픽셀 매핑으로 재생해 글자 선명도를 100% 유지한다.
 const APPS = [
-  // S4. 장면과 대화 (14.8–21.8초, 7.0초)
-  {
-    id: "app-scene",
-    dur: 7.0,
-    frameIn: 0.3,
-    recs: [{ src: "REC-K1", mediaStart: 2.5, start: 0, dur: 7.0 }],
-    caps: [{ text: "그 사람이 되어 장면을 읽고, 주변 사람과 AI로 대화합니다.", in: 0.4, out: 6.75 }],
-  },
-  // S7. 웹앱에서 고르기 (36.0–43.0초, 7.0초)
+  // S5. 웹앱에서 고르기 (19.3–32.3초, 13.0초, 확대 없는 전체 화면)
+  // REC-K1 1.6s부터 13초 재생 → 앞 9초(1.6~10.6s) 동안 답 칩·아빠 AI 대답·“이렇게 정하기” 클릭, 뒤 4초(10.6~14.6s) 동안 결과 화면
   {
     id: "app-choice",
-    dur: 7.0,
+    dur: 13.0,
     frameIn: 0.3,
-    recs: [{ src: "REC-K2", mediaStart: 2.0, start: 0, dur: 7.0 }],
+    recs: [{ src: "REC-K1", mediaStart: 1.6, start: 0, dur: 13.0 }],
     caps: [
-      { text: "웹앱에서는 이렇게 고릅니다.", in: 0.3, out: 3.35 },
-      { text: "선택에 따라 하루가 달라집니다.", in: 3.6, out: 6.75 },
+      { text: "당신의 선택이 코피의 하루를 어떻게 바꿀까요?", in: 0.3, out: 12.75 },
     ],
   },
-  // S8. 돌아보기 (43.0–49.0초, 6.0초)
-  {
-    id: "app-reflect",
-    dur: 6.0,
-    frameIn: 0.3,
-    recs: [{ src: "REC-K3", mediaStart: 3.5, start: 0, dur: 6.0 }],
-    caps: [{ text: "무엇을 골라도 바뀌지 않은 어려움을 찾습니다.", in: 0.3, out: 5.75 }],
-  },
-  // S9. 질문과 AI 조사 (49.0–55.5초, 6.5초)
+  // S6. 질문과 AI 조사 (32.3–42.3초, 10.0초, 확대 없는 전체 화면, 질문 세 개)
+  // REC-K4 2.0s부터 10초 재생 → 0~4s(2~6s) 질문1+ILO 자료, 4~7s(6~9s) 질문2+답, 7~10s(9~12s) 질문3+답
   {
     id: "app-ask",
-    dur: 6.5,
+    dur: 10.0,
     frameIn: 0.3,
-    recs: [{ src: "REC-K4", mediaStart: 3.0, start: 0, dur: 6.5 }],
-    caps: [{ text: "궁금한 것을 물으면, AI가 자료를 찾아 답합니다.", in: 0.3, out: 6.25 }],
+    recs: [{ src: "REC-K4", mediaStart: 2.0, start: 0, dur: 10.0 }],
+    caps: [
+      { text: "궁금한 것을 물으면, AI가 자료를 찾아 답합니다.", in: 0.3, out: 9.75 },
+    ],
   },
-  // S11. 세 가지 글 (61.5–71.7초, 10.2초 = 각 3.4초, 확대 없는 전체 화면)
+  // S8. 세 가지 글 (48.3–58.5초, 10.2초 = 각 3.4초, 확대 없는 전체 화면)
   {
     id: "app-docs",
     dur: 10.2,
@@ -246,7 +226,7 @@ for (const a of APPS) {
   writeFileSync(join(DIR, `${a.id}.html`), file(a.id, a.dur, APP_CSS, body.join("\n"), tw));
 }
 
-// ── S10. 다른 학생들 (55.5–61.5초, 6.0초) ──
+// ── S7. 다른 학생들 (42.3–48.3초, 6.0초) ──
 {
   const dur = 6.0;
   const OTHERS = [
@@ -262,7 +242,7 @@ for (const a of APPS) {
     .vid { position: absolute; inset: 0; width: 480px; height: 640px; object-fit: cover; }
     .bar { height: 5px; width: 100%; }
     .who { margin-top: 18px; font-size: 28px; font-weight: 600; color: #111111; letter-spacing: -0.02em; line-height: 1.3; }`;
-  const cols = OTHERS.map((o, i) => `      <div id="oth-${o.id}" class="col">
+  const cols = OTHERS.map((o) => `      <div id="oth-${o.id}" class="col">
         <div class="box">
           <div id="oth-kb-${o.id}" class="kb" data-layout-allow-overflow>
             <video id="oth-vid-${o.id}" class="clip vid" data-start="0" data-duration="${dur}" data-track-index="0" src="assets/clips/${o.clip}.mp4" muted playsinline></video>
@@ -286,7 +266,7 @@ ${cols}
   writeFileSync(join(DIR, "others.html"), file("others", dur, CSS, body, tw));
 }
 
-// ── S12. 시오네와 닫는 질문 (71.7–77.2초, 5.5초) ──
+// ── S9. 시오네와 닫는 질문 (58.5–64.0초, 5.5초) ──
 {
   const dur = 5.5;
   const body = `    <div id="sn-panel" class="panel">
@@ -313,19 +293,10 @@ ${cols}
   writeFileSync(join(DIR, "sione-close.html"), file("sione-close", dur, PERSON_CSS, body, tw));
 }
 
-// ── S13. 앱 히어로 섹션 원래 이미지 크기 + 타이틀 (77.2–82.7초, 5.5초) → 페이드인 후 1.1초 검은 화면 페이드아웃 ──
+// ── S10. 12명 사진 줄 + 타이틀 (64.0–69.5초, 5.5초) → 페이드인 후 1.1초 검은 화면 페이드아웃 ──
 {
   const dur = 5.5;
-  // 앱 히어로 앨범 첫 순서(app/design/hero-album.md): 루파·코피·시오네·라마·…
-  const HERO_IDS = ["bangladesh", "ghana", "tuvalu", "gaza", "sudan", "congo", "afghanistan", "pakistan", "somalia", "haiti", "rohingya", "qatar"];
-  const HERO = HERO_IDS.map((id) => CAST.find((c) => c.id === id));
-  const CSS = `    .hero-window { position: absolute; left: 0; top: 84px; width: 1920px; height: 440px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
-    .hero-track { display: flex; gap: 16px; padding-left: 60px; width: max-content; height: 440px; }
-    .hero-photo { position: relative; flex: none; width: 330px; height: 440px; overflow: hidden; background: #e6e4de; }
-    .hero-photo img { width: 330px; height: 440px; object-fit: cover; object-position: 50% 15%; display: block; }
-    .hero-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 44px 16px 14px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.65)); color: #ffffff; display: flex; flex-direction: column; gap: 2px; }
-    .hero-cap strong { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
-    .hero-cap span { font-size: 16px; font-weight: 400; color: rgba(255, 255, 255, 0.88); }
+  const CSS = `${HERO_CSS}
     .title-box { position: absolute; left: 110px; top: 604px; width: 1700px; text-align: center; }
     .sub { font-size: 36px; font-weight: 500; color: #5c5c5c; letter-spacing: -0.01em; line-height: 1.3; }
     .main { margin-top: 16px; font-size: 112px; font-weight: 700; color: #111111; letter-spacing: -0.04em; line-height: 1.1; }
@@ -354,4 +325,10 @@ ${photos}
   writeFileSync(join(DIR, "finale.html"), file("finale", dur, CSS, body, tw));
 }
 
-console.log("B-plan 12 scenes written (S2..S13)");
+// v3.1에서 쓰던 불필요한 장면 파일 정리
+for (const old of ["app-scene.html", "options.html", "app-reflect.html"]) {
+  const p = join(DIR, old);
+  if (existsSync(p)) rmSync(p);
+}
+
+console.log("B-plan v4 9 scenes written (S2..S10, 69.5s)");

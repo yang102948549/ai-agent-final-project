@@ -1,7 +1,8 @@
 <template>
   <style>
     @font-face { font-family: "Pretendard"; src: url("assets/fonts/PretendardVariable.woff2") format("woff2"); font-weight: 100 900; }
-    #root { position: absolute; inset: 0; background: #f4f3ef; font-family: "Pretendard", sans-serif; overflow: hidden; }
+    #root { position: absolute; inset: 0; background: transparent; font-family: "Pretendard", sans-serif; overflow: hidden; }
+    .stage { position: absolute; inset: 0; background: #f4f3ef; }
     .panel { position: absolute; left: 1110px; top: 0; width: 810px; height: 1080px; overflow: hidden; }
     .kb { position: absolute; left: 0; top: 0; width: 810px; height: 1080px; transform-origin: 50% 40%; }
     .media { position: absolute; left: 0; top: 0; width: 810px; height: 1080px; object-fit: cover; }
@@ -13,26 +14,28 @@
     .close-l2 { margin-top: 8px; }
     .band { display: block; width: 72px; height: 5px; margin-top: 34px; transform-origin: 0 50%; }
   </style>
-  <div id="root" data-composition-id="kofi" data-width="1920" data-height="1080" data-duration="5.3">
-    <div id="kofi-panel" class="panel">
-      <div id="kofi-kb" class="kb" data-layout-allow-overflow>
-        <video id="kofi-media" class="clip media" data-start="0" data-duration="5.3" data-track-index="0" src="assets/clips/07-ghana.mp4" muted playsinline></video>
+  <div id="root" data-composition-id="kofi" data-width="1920" data-height="1080" data-duration="5.9">
+    <div id="kofi-stage" class="stage">
+      <div id="kofi-panel" class="panel">
+        <div id="kofi-kb" class="kb" data-layout-allow-overflow>
+          <video id="kofi-media" class="clip media" data-start="0" data-duration="5.9" data-track-index="0" src="assets/clips/07-ghana.mp4" muted playsinline></video>
+        </div>
       </div>
-    </div>
-    <div id="kofi-text" class="clip text" data-start="0" data-duration="5.3" data-track-index="1">
-      <p id="kofi-place" class="place">가나 카카오 마을</p>
-      <p id="kofi-line" class="line">열세 살 코피는 카카오 밭과 교실 사이에서 하루를 고민합니다.</p>
-      <i id="kofi-band" class="band" style="background:#86552a"></i>
+      <div id="kofi-text" class="clip text" data-start="0" data-duration="5.9" data-track-index="1">
+        <p id="kofi-place" class="place">가나 카카오 마을</p>
+        <p id="kofi-line" class="line">열세 살 코피는 카카오 밭과 교실 사이에서 하루를 고민합니다.</p>
+        <i id="kofi-band" class="band" style="background:#86552a"></i>
+      </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#kofi-panel", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.inOut" }, 0);
-    tl.fromTo("#kofi-kb", { scale: 1 }, { scale: 1.02, duration: 5.3, ease: "none" }, 0);
+    tl.fromTo("#kofi-stage", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 0);
+    tl.fromTo("#kofi-kb", { scale: 1 }, { scale: 1.02, duration: 5.9, ease: "none" }, 0);
     tl.fromTo("#kofi-place", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.4);
     tl.fromTo("#kofi-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.5);
     tl.fromTo("#kofi-band", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 0.55);
-    tl.to(["#kofi-place", "#kofi-line", "#kofi-band"], { opacity: 0, duration: 0.22, ease: "power2.in" }, 5.0);
+    tl.to("#kofi-stage", { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 5.3);
     window.__timelines["kofi"] = tl;
   </script>
 </template>

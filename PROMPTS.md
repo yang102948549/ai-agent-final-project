@@ -1506,3 +1506,25 @@
 - 후속 요청 — “일단 커밋 푸시해줘” → `5512b83` 푸시. “s4너무 길어 3초로 수정. 그 뒤 md 푸시” → S4를 7초에서 3초로(상황 0.1초 → 질문 0.6초 → A 0.9초 → B 1.1초, 1.9초 머묾), 뒤 장면을 4초씩 당겨 전체 68초(2,040 frames). CHECKLIST 41·46번 수치 갱신.
 - 후속 요청 — “그럼 다시 4.5초로 바꿔줘. 질문 a,b에서만 4.4초라고 이해한거였어” → 3초 해석이 사용자 의도와 달랐음(질문·A·B 구간만 4.4초를 뜻함). S4 전체 4.5초(상황 0.1초 → 질문 1.0초 → A 1.4초 → B 1.7초, 2.8초 머묾), 전체 69.5초(2,085 frames)로 수정.
 - 남은 항목 — REC-K1(AI 대화 선택)·REC-K4(질문 세 개) 전체 화면 재녹화, REC-05~07 커서 위치 정리, `build-scenes.mjs`·compositions 반영 후 `trailer-v4-kofi.mp4` 렌더, 5절 오디오.
+
+
+## 2026-11-28-trailer-v4-kofi
+
+- 실제 요청
+  - “트레일러 영상 md를 바탕으로 영상을 만들어줘”
+  - 질문 답변: “(Recommended) 먼저 화면(콘티 v4, 69.5초 무음)부터 완성·렌더하고, 오디오(나레이션·BGM)는 다음 단계에 넣기” / “(Recommended) 5.4절 초안대로 진행하고, S1 첫 문장은 화면 글과 같게 "오늘, 나와 다른 하루를 사는 사람들이 있습니다."로 통일하기”
+- 변경 이유와 한 일 — [video/TRAILER-PLAN-KOFI.md](video/TRAILER-PLAN-KOFI.md) 콘티 v4(69.5초 · 2,085f @ 30fps, 10개 장면)와 [video/TRAILER-PLAN.md](video/TRAILER-PLAN.md) 3.1절 고화질 규격에 맞춰 전체 화면 앱 녹화 5편(`REC-K1`, `REC-K4`, `REC-K5~K7`)을 새로 찍고 `video/trailer/` 프로젝트를 v4로 개편해 `local-assets/video/trailer-v4-kofi.mp4`를 렌더링했다.
+  - **확대 없는 전체 화면 고화질 앱 녹화 (`video/trailer/tools/record-app.mjs`)**: 배포 사이트(`https://onischool.net/anotherday/`)를 `1440×900` × `deviceScaleFactor: 2` (`2880×1800` PNG 무손실 CDP screencast) → `30fps` H.264 High **CRF 10**으로 녹화했다.
+    - `REC-K1` (16.6s, S5 13초 사용): 실제 배포 AI가 연결된 코피 아침 장면 「“오늘 하루만 같이 가자”」에서 답 칩 클릭 → 아빠의 AI 대답 → “학교에 갈게요. 대신 저녁에 집안일을 다 할게요.” 전송 → 결정 확인 상자(“이렇게 하기로 할까요?”)에서 **이렇게 정하기** 클릭(앞 9초) → 결과 화면 “잘 본 시험과 다친 아빠”(뒤 4초)를 확대 없는 전체 화면으로 녹화.
+    - `REC-K4` (14.2s, S6 10초 사용): 코피 질문·조사 화면에서 질문 3개(① “카카오 농가 아이들은 왜 학교 대신 밭에 갈까?” + ILO 원문 자료 → ② “기업이나 정부는 어떤 도움을 줄 수 있어?” → ③ “농가 소득을 늘릴 방법은 없을까?”)를 차례로 보내고 실제 배포 AI 조사 도우미가 답하는 과정을 확대 없는 전체 화면으로 녹화(추천 질문 칩 문구를 pause 중에 사전 세팅해 화면 깜빡임 제거).
+    - `REC-K5~K7` (각 8.8~9.0s, S8 각 3.4초 사용): 신문 기사(시오네, `김*늘`)·정책 제안서(마리암, `이*아`)·편지(코피, `박*준`) 전체 화면 스크롤 녹화에서 `cursor: false` 시 커서 DOM 요소를 숨기고 마우스를 화면 밖으로 이동해 상단 메뉴 강조와 커서 잔상을 제거.
+  - **10개 장면 구현 및 크로스페이드 보정 (`video/trailer/index.html`, `video/trailer/tools/build-scenes.mjs`, `video/trailer/tools/prepare-assets.sh`)**:
+    - S1 `opening`(4.0s) → S2 `cast`(히어로 크기 3:4 사진 줄 `330×440`, 5.5s) → S3 `kofi`(5.3s 본편 + 앞뒤 0.6s 크로스페이드, `07-ghana.mp4` 6.2s 재인코딩 및 `z-index: 2`) → S4 `situation`(상황·질문·A/B 한 장면 4.5s + 앞 0.6s 디졸브) → S5 `app-choice`(13.0s) → S6 `app-ask`(10.0s) → S7 `others`(6.0s) → S8 `app-docs`(10.2s) → S9 `sione-close`(5.5s) → S10 `finale`(5.5s, 히어로 사진 줄 + 타이틀 + 1.1s 검은 화면 페이드아웃). 구 v3.1 장면 파일 3개(`app-scene.html`, `options.html`, `app-reflect.html`) 정리.
+  - **나레이션 대본 확정 반영**: [video/TRAILER-PLAN-KOFI.md](video/TRAILER-PLAN-KOFI.md) 5.4절 대본을 확정안으로 갱신하고 S1 문구를 화면 글과 동일하게 “오늘, 나와 다른 하루를 사는 사람들이 있습니다.”로 통일했다.
+  - **고화질 렌더링**: `--fps 30 --quality delivery --video-bitrate 16M --max-bitrate 24M --video-frame-format png --resolution 1080p`로 `local-assets/video/trailer-v4-kofi.mp4` 생성.
+- 검증
+  - `hyperframes check --json`: 전 항목(`lint` · `runtime` · `layout` · `contrast` · `craft` · `audio`) 오류 0건 통과.
+  - `ffprobe` 실측: `1920×1080`, `30fps`, `h264`, `yuv420p`, **`69.50s`** (2,085 frames), **`105.2 MB`** (`110,258,922 B`), 평균 비트레이트 **`12.69 Mbps`** (`12,692 kbps`).
+  - 육안 검수: 녹화 원본 `REC-K1`·`REC-K4`·`REC-K5~K7` 추출 프레임, HyperFrames 스냅숏 20장 + 크로스페이드 보정 스냅숏 4장(`9.2s`, `14.5s`, `14.8s`), 최종 MP4 추출 100% 프레임 5장(`6s` 12명 사진 줄, `17.5s` 상황·질문·선택지, `28s` 웹앱 대화 선택 확인 상자, `38s` AI 조사 질문·답, `69.45s` 마지막 검은 화면)을 직접 열어 상단 메뉴·인물 사진·안내문 잘림 없음, 장면 사이 빈 화면 없음, 글자 선명도와 마지막 검은 화면 확인 완료. 앱 소스 변경이 없는 영상 제작 작업이므로 앱 전후 촬영은 비대상이며, 대화 캡처는 격리 환경이어서 대기 상태를 유지한다.
+- 남은 항목 — B안 5절 오디오(확정된 5.4절 대본으로 Gemini TTS 나레이션 생성 + HeyGen 로그인 후 배경음악 믹스).
+- 변경 파일 — `video/trailer/index.html`, `video/trailer/tools/build-scenes.mjs`, `video/trailer/tools/record-app.mjs`, `video/trailer/tools/prepare-assets.sh`, `video/trailer/compositions/*` (v4 9개 갱신·구 장면 3개 삭제), `video/trailer/REVIEW.md`, `video/TRAILER-PLAN-KOFI.md`, `video/CHECKLIST.md`, `video/README.md`, `PROMPTS.md` (완성 MP4는 Git 제외 `local-assets/video/trailer-v4-kofi.mp4`).

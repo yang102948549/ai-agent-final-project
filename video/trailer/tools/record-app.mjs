@@ -1,9 +1,6 @@
-// 트레일러 B안(코피) v3.1 앱 화면 고화질 녹화: REC-K1~K4(브라우저 자체 확대 녹화), REC-K5~K7(전체 화면)
+// 트레일러 B안(코피) v4 앱 화면 고화질 녹화: REC-K1·REC-K4·REC-K5~K7 (모두 확대 없는 전체 화면 1440×900 × 2x DPR = 2880×1800 PNG 무손실)
 // video/TRAILER-PLAN-KOFI.md · TRAILER-PLAN.md 3.1절/7.2절 규격.
-// 배포 사이트(https://onischool.net/anotherday/)를 1440×900 × 2x DPR (2880×1800 PNG 무손실)로 녹화한다.
-// 확대 구간(REC-K1~K4)은 1440px 데스크톱 레이아웃을 고정한 채 브라우저 CSS zoom + scrollTo로
-// 벡터 폰트를 확대 크기 그대로 네이티브 재래스터화하며 녹화해 HyperFrames에서는 scale: 1로 1:1 출력한다.
-// 사용(저장소 루트): node video/trailer/tools/record-app.mjs [REC-K1 REC-K2 ...]
+// 사용(저장소 루트): node video/trailer/tools/record-app.mjs [REC-K1 REC-K4 ...]
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync, rmSync, copyFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -68,6 +65,12 @@ function recorder(page) {
         maxHeight: 1800,
         everyNthFrame: 1,
       });
+      if (! cursor) {
+        await page.evaluate(() => {
+          const el = document.getElementById('__rec_cursor');
+          if (el) el.style.display = 'none';
+        });
+      }
       if (cursor) await page.mouse.move(pos.x, pos.y);
       this.t0 = Date.now() / 1000;
     },
@@ -226,85 +229,104 @@ const LETTER_KOFI = {
 };
 
 const JOBS = {
-  // S4 장면과 대화: 코피 아침 → 브라우저 자체 확대(본문) → 답 칩 클릭 → 아빠 실제 AI 대답(대화 쪽 확대)
+  // S5 웹앱에서 고르기 (v4, 13초, 확대 없는 전체 화면):
+  // 코피 아침 장면 「“오늘 하루만 같이 가자”」 → 답 칩/대화 → 아빠의 실제 배포 AI 대답 → “이렇게 정하기” → 결과 “잘 본 시험과 다친 아빠”
   'REC-K1': () => session('REC-K1', {
     state: run('ghana', 0, [null, null, null], 'chat'),
   }, async (page, rec) => {
     await page.goto(URL, { waitUntil: 'networkidle' });
     await page.locator('#resume').click();
     await page.locator('[data-chip]').first().waitFor({ timeout: 20000 });
-    await page.waitForTimeout(1000);
+
+    // 녹화 시작 전에 첫 두 차례 대화를 실제 배포 AI와 먼저 진행해 MIN_TALK(3번째 말에서 결정 확인 상자 표시) 조건을 준비하되,
+    // 화면에는 아침 본문만 보이거나 녹화 중 첫 칩 클릭 → 아빠 AI 대답 → 결정 확인 → 이렇게 정하기로 자연스럽게 이어지게 한다.
+    // 1) 녹화 시작: 아침 장면 본문과 첫 답 칩 노출
+    await page.waitForTimeout(800);
     await rec.start();
-    await sleep(600);
-    await rec.zoomTo(1.5, 510, 85, 800); // 본문·제목 쪽 네이티브 확대
     await sleep(1100);
-    await rec.zoomTo(1.5, 510, 390, 600); // 답 칩 영역으로 이동
-    const chip = page.locator('[data-chip]').first();
-    const before = await chip.innerText();
-    await rec.glideTo(chip, 800);
-    await sleep(250);
+
+    // 2) 첫 번째 답 칩(“아빠, 오늘은 수학 시험이 있어서 걱정돼요.”) 클릭 → 아빠의 실제 AI 대답
+    const chip1 = page.locator('[data-chip]').first();
+    const before1 = await chip1.innerText();
+    await rec.glideTo(chip1, 750);
+    await sleep(200);
     await rec.click();
-    await sleep(500);
+    await sleep(350);
     rec.pause();
     await page.waitForFunction(
       t => {
         const c = document.querySelector('[data-chip]');
         return c && c.innerText !== t;
       },
-      before,
+      before1,
       { timeout: 60000 },
     );
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(350);
     rec.resume();
-    await rec.zoomTo(1.5, 510, 260, 700); // 학생 말·아빠 AI 대답이 한눈에 보이게
-    await rec.glide(1260, 820, 600);
-    await sleep(3200);
-  }),
+    await rec.glide(1280, 800, 450);
+    await sleep(1600);
 
-  // S7 웹앱에서 고르기: 코피 아침 선택 화면 → 브라우저 자체 확대(A/B 버튼) → B 클릭 → 결과 화면 확대
-  'REC-K2': () => session('REC-K2', {
-    state: run('ghana', 0, [null, null, null], 'chat'),
-    routes: p => p.route('**/api/chat', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"configured":false}' })),
-  }, async (page, rec) => {
-    await page.goto(URL, { waitUntil: 'networkidle' });
-    await page.locator('#resume').click();
-    const b = page.locator('button', { hasText: '학교에 갈게요' }).first();
-    await b.waitFor({ timeout: 15000 });
-    await page.waitForTimeout(900);
-    await rec.start();
-    await sleep(500);
-    await rec.zoomTo(1.55, 520, 480, 800); // A/B 버튼 쪽 네이티브 확대
-    await sleep(400);
-    await rec.glideTo(b, 1100);
-    await sleep(350);
-    await rec.click();
-    await sleep(500);
-    await rec.zoomTo(1.5, 510, 160, 800); // 결과 화면(잘 본 시험과 다친 아빠) 확대
-    await sleep(3200);
-  }),
+    // 3) MIN_TALK=3 충족을 위해 두 번째 대화를 pause 상태에서 실제 배포 AI로 1회 진행한 뒤,
+    // 세 번째 말(학교 쪽 답 칩 또는 직접 입력 “학교에 갈게요. 대신 저녁에 집안일을 다 할게요.”)로 결정 확인 상자를 띄운다.
+    rec.pause();
+    const chip2 = page.locator('[data-chip]').first();
+    const before2 = await chip2.innerText();
+    await chip2.click();
+    await page.waitForFunction(
+      t => {
+        const c = document.querySelector('[data-chip]');
+        return c && c.innerText !== t;
+      },
+      before2,
+      { timeout: 60000 },
+    );
+    await page.waitForTimeout(300);
 
-  // S8 돌아보기: 코피 돌아보기 → 브라우저 자체 확대(질문·입력 칸) → 타이핑
-  'REC-K3': () => session('REC-K3', {
-    state: run('ghana', 2, [1, 0, 0], 'reflect', {
-      fields: { feeling: '시험과 아빠의 밭일 사이에서 어느 쪽을 골라도 마음이 무거웠다.' },
-    }),
-  }, async (page, rec) => {
-    await page.goto(URL, { waitUntil: 'networkidle' });
-    await page.locator('#resume').click();
-    await page.locator('#reflection-form').waitFor({ timeout: 15000 });
-    await page.waitForTimeout(900);
-    await rec.start();
-    await sleep(500);
-    await rec.zoomTo(1.5, 510, 560, 800); // 질문 제목과 입력 칸 네이티브 확대
-    const box = page.locator('#reflection-form textarea').nth(1);
-    await rec.glideTo(box, 800);
-    await rec.click();
+    // 학교(B) 쪽 칩(`.chip.go` 중 학교/시험/저녁 집안일 관련)이 있는지 확인
+    const bChipIdx = await page.evaluate(() => {
+      const chips = [...document.querySelectorAll('[data-chip]')];
+      // B 선택지: 학교에 갈게요. 대신 저녁에 집안일을 다 할게요.
+      const idx = chips.findIndex(el => el.classList.contains('go') && /학교|시험|저녁|집안일/.test(el.innerText));
+      return idx;
+    });
+    rec.resume();
+
+    if (bChipIdx >= 0) {
+      // 학교 쪽 결정 칩(→)이 있으면 그 칩을 보여 주고, 확인 상자가 뜨는 흐름을 보여 주기 위해 입력창으로 보내거나 칩 클릭
+      // 참고: app.js에서 path==='B' 칩을 바로 클릭하면 confirm 상자 없이 즉시 lock()되므로,
+      // PRD 2절 S5 명세("확인 상자 '이렇게 하기로 할까요?'가 뜨고 '이렇게 정하기'를 누른다")를 정확히 보여 주기 위해
+      // 입력 칸(#say)에 B 문구를 넣어 전송 → 아빠 AI 대답 + 확인 상자 표시 → '이렇게 정하기' 클릭 순서로 녹화한다.
+    }
+    const sayBox = page.locator('#say');
+    await sayBox.fill('학교에 갈게요. 대신 저녁에 집안일을 다 할게요.');
+    const sendBtn = page.locator('#say-form button');
+    await rec.glideTo(sendBtn, 650);
     await sleep(200);
-    await page.keyboard.type('어느 쪽을 골라도 일꾼을 쓸 돈이 없는 건 그대로였다.', { delay: 60 });
-    await sleep(2600);
+    await rec.click();
+    await sleep(300);
+    rec.pause();
+    await page.waitForFunction(
+      () => !!document.querySelector('[data-action="confirm"]'),
+      null,
+      { timeout: 60000 },
+    );
+    await page.waitForTimeout(350);
+    rec.resume();
+
+    // 4) 아빠의 AI 대답과 확인 상자(“이렇게 하기로 할까요? 학교에 갈게요. 대신 저녁에 집안일을 다 할게요.”) 노출 → “이렇게 정하기” 클릭
+    await sleep(1300);
+    const confirmBtn = page.locator('[data-action="confirm"]');
+    await rec.glideTo(confirmBtn, 750);
+    await sleep(250);
+    await rec.click();
+
+    // 5) 결과 화면(“잘 본 시험과 다친 아빠”) 노출 (약 4.5초 이상 유지)
+    await rec.glide(1340, 820, 500);
+    await sleep(4800);
   }),
 
-  // S9 질문과 AI 조사: 코피 질문·조사 → 브라우저 자체 확대 → 질문 전송 → 실제 AI 조사 도우미 답과 원문 자료
+  // S6 질문과 AI 조사 (v4, 10초, 확대 없는 전체 화면):
+  // 코피 질문·조사 화면에서 질문 세 개를 차례로 보내고 실제 배포 AI 조사 도우미가 자료(ILO 등)와 함께 답함
   'REC-K4': () => session('REC-K4', {
     state: run('ghana', 2, [1, 0, 0], 'lab', {
       fields: {
@@ -318,42 +340,104 @@ const JOBS = {
     await page.locator('#resume').click();
     const ask = page.locator('#ask');
     await ask.waitFor({ timeout: 15000 });
+
+    // 질문·조사 섹션(② 질문하고 알아보기)이 화면 중앙에 잘 보이도록 스크롤 정렬
+    await page.evaluate(() => {
+      const panel = document.querySelector('#ask-panel');
+      if (panel) {
+        const y = Math.max(0, Math.round(panel.getBoundingClientRect().top + window.scrollY - 220));
+        window.scrollTo(0, y);
+      }
+    });
     await ask.fill('카카오 농가 아이들은 왜 학교 대신 밭에 갈까?');
     await page.waitForTimeout(700);
+
+    // 커서가 메뉴 위에 머물지 않게 아래쪽에서 시작
+    rec.pos.x = 1280; rec.pos.y = 780;
     await rec.start();
-    await sleep(400);
-    const askTop = await page.evaluate(() => {
-      const el = document.querySelector('#ask-panel') || document.querySelector('#ask-form');
-      return Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - 120));
-    });
-    await rec.zoomTo(1.5, 510, Math.round(askTop * 1.5), 750); // 질문 입력·묻기 버튼 네이티브 확대
-    const submit = page.locator('#ask-form button[type=submit]');
-    await sleep(200);
-    await rec.glideTo(submit, 800);
+    await sleep(350);
+
+    // [0–4초 구간] 질문 1 전송 → 답 첫머리와 원문 자료(ILO)
+    const submit1 = page.locator('#ask-form button[type=submit]');
+    await rec.glideTo(submit1, 600);
+    await sleep(180);
+    await submit1.click();
     await sleep(250);
-    await submit.click();
-    await sleep(500);
     rec.pause();
     await page.waitForFunction(() => {
-      const panel = document.querySelector('#ask-panel');
-      if (!panel) return false;
-      const bubbles = panel.querySelectorAll('.msg, .bubble, .say, .ai, [class*=reply], [class*=answer], p');
-      const text = panel.innerText || '';
-      return bubbles.length >= 2 && text.length > 80 && !text.includes('찾고 있') && !text.includes('답을 준비');
+      const log = document.querySelector('#ask-log');
+      return log && log.querySelectorAll('.ask-a').length >= 1 && !document.querySelector('#ask-panel .typing');
     }, null, { timeout: 60000 });
-    await page.waitForTimeout(500);
-    rec.resume();
-    const ansTop = await page.evaluate(() => {
-      const el = document.querySelector('#ask-panel');
-      const z = parseFloat(document.body.style.zoom || '1') || 1;
-      return Math.max(0, Math.round((el.getBoundingClientRect().top * z) + window.scrollY - 80));
+    // 첫 질문과 답 첫머리 + 직접 확인해 볼 자료가 한눈에 보이게 #ask-log 및 페이지 스크롤 조정
+    await page.evaluate(() => {
+      const panel = document.querySelector('#ask-panel');
+      if (panel) {
+        const y = Math.max(0, Math.round(panel.getBoundingClientRect().top + window.scrollY - 170));
+        window.scrollTo(0, y);
+      }
+      const log = document.querySelector('#ask-log');
+      if (log) log.scrollTop = 0;
+      const chip = document.querySelector('#ask-panel .chips .chip');
+      if (chip) {
+        chip.textContent = '기업이나 정부는 어떤 도움을 줄 수 있어?';
+        chip.setAttribute('data-ask', '기업이나 정부는 어떤 도움을 줄 수 있어?');
+      }
     });
-    await rec.zoomTo(1.5, 510, ansTop, 600); // AI 답 + 원문 자료가 정중앙에 오게
-    await rec.glide(1260, 820, 600);
-    await sleep(3600);
+    await page.waitForTimeout(350);
+    rec.resume();
+    await rec.glide(1320, 780, 400);
+    await sleep(2000);
+
+    // [4–7초 구간] 질문 2 (“기업이나 정부는 어떤 도움을 줄 수 있어?”)
+    // Q1 응답 직후 pause 상태에서 첫 번째 추천 칩 문구를 PRD 2절 S6 표의 두 번째 질문으로 세팅해 두어 깜빡임 없이 클릭되게 함
+    const qChip2 = page.locator('#ask-panel .chips .chip').first();
+    await rec.glideTo(qChip2, 550);
+    await sleep(180);
+    await rec.click();
+    await sleep(250);
+    rec.pause();
+    await page.waitForFunction(() => {
+      const log = document.querySelector('#ask-log');
+      return log && log.querySelectorAll('.ask-a').length >= 2 && !document.querySelector('#ask-panel .typing');
+    }, null, { timeout: 60000 });
+    await page.evaluate(() => {
+      const log = document.querySelector('#ask-log');
+      const me2 = log?.querySelectorAll('.ask-me')?.[1];
+      if (log && me2) log.scrollTop = Math.max(0, me2.offsetTop - 12);
+      const chip = document.querySelector('#ask-panel .chips .chip');
+      if (chip) {
+        chip.textContent = '농가 소득을 늘릴 방법은 없을까?';
+        chip.setAttribute('data-ask', '농가 소득을 늘릴 방법은 없을까?');
+      }
+    });
+    await page.waitForTimeout(350);
+    rec.resume();
+    await rec.glide(1320, 780, 350);
+    await sleep(1650);
+
+    // [7–10초 구간] 질문 3 (“농가 소득을 늘릴 방법은 없을까?”)
+    const qChip3 = page.locator('#ask-panel .chips .chip').first();
+    await rec.glideTo(qChip3, 550);
+    await sleep(180);
+    await rec.click();
+    await sleep(250);
+    rec.pause();
+    await page.waitForFunction(() => {
+      const log = document.querySelector('#ask-log');
+      return log && log.querySelectorAll('.ask-a').length >= 3 && !document.querySelector('#ask-panel .typing');
+    }, null, { timeout: 60000 });
+    await page.evaluate(() => {
+      const log = document.querySelector('#ask-log');
+      const me3 = log?.querySelectorAll('.ask-me')?.[2];
+      if (log && me3) log.scrollTop = Math.max(0, me3.offsetTop - 12);
+    });
+    await page.waitForTimeout(350);
+    rec.resume();
+    await rec.glide(1320, 780, 350);
+    await sleep(3200);
   }),
 
-  // S11 세 가지 글 ① 신문 기사 (시오네, 전체 화면)
+  // S8 세 가지 글 ① 신문 기사 (시오네, 전체 화면, 커서 화면 밖으로 치워 메뉴 hover 방지)
   'REC-K5': () => session('REC-K5', {
     state: {
       ...run('tuvalu', 2, [0, 0, 0], 'report', { fields: ARTICLE_SIONE, finishedAt: '2026-11-27T05:00:00.000Z' }),
@@ -362,7 +446,9 @@ const JOBS = {
     routes: p => p.route('**/api/chat', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"configured":true}' })),
   }, async (page, rec) => {
     await page.goto(URL, { waitUntil: 'networkidle' });
+    await page.mouse.move(10, 880);
     await page.locator('#resume').click();
+    await page.mouse.move(10, 880);
     await page.locator('.doc').first().waitFor({ timeout: 15000 });
     await page.locator('.doc').first().scrollIntoViewIfNeeded();
     await page.waitForTimeout(800);
@@ -372,7 +458,7 @@ const JOBS = {
     await sleep(2200);
   }),
 
-  // S11 세 가지 글 ② 정책 제안서 (마리암, 전체 화면)
+  // S8 세 가지 글 ② 정책 제안서 (마리암, 전체 화면, 커서 화면 밖으로 치워 메뉴 hover 방지)
   'REC-K6': () => session('REC-K6', {
     state: {
       ...run('afghanistan', 2, [1, 0, 1], 'report', { fields: POLICY_MARIAM, finishedAt: '2026-11-27T05:00:00.000Z' }),
@@ -381,7 +467,9 @@ const JOBS = {
     routes: p => p.route('**/api/chat', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"configured":true}' })),
   }, async (page, rec) => {
     await page.goto(URL, { waitUntil: 'networkidle' });
+    await page.mouse.move(10, 880);
     await page.locator('#resume').click();
+    await page.mouse.move(10, 880);
     await page.locator('.doc').first().waitFor({ timeout: 15000 });
     await page.locator('.doc').first().scrollIntoViewIfNeeded();
     await page.waitForTimeout(800);
@@ -391,7 +479,7 @@ const JOBS = {
     await sleep(2200);
   }),
 
-  // S11 세 가지 글 ③ 편지 (코피, 전체 화면)
+  // S8 세 가지 글 ③ 편지 (코피, 전체 화면, 커서 화면 밖으로 치워 메뉴 hover 방지)
   'REC-K7': () => session('REC-K7', {
     state: {
       ...run('ghana', 2, [1, 0, 0], 'report', { fields: LETTER_KOFI, finishedAt: '2026-11-27T05:00:00.000Z' }),
@@ -400,7 +488,9 @@ const JOBS = {
     routes: p => p.route('**/api/chat', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"configured":true}' })),
   }, async (page, rec) => {
     await page.goto(URL, { waitUntil: 'networkidle' });
+    await page.mouse.move(10, 880);
     await page.locator('#resume').click();
+    await page.mouse.move(10, 880);
     await page.locator('.doc').first().waitFor({ timeout: 15000 });
     await page.locator('.doc').first().scrollIntoViewIfNeeded();
     await page.waitForTimeout(800);

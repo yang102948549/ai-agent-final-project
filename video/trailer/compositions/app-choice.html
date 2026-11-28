@@ -7,22 +7,19 @@
     .rec { position: absolute; left: 0; top: 0; width: 1392px; height: 870px; object-fit: cover; }
     .cap { position: absolute; left: 264px; top: 82px; width: 1392px; font-size: 44px; font-weight: 600; color: #111111; letter-spacing: -0.03em; line-height: 1.2; white-space: nowrap; }
   </style>
-  <div id="root" data-composition-id="app-choice" data-width="1920" data-height="1080" data-duration="7">
+  <div id="root" data-composition-id="app-choice" data-width="1920" data-height="1080" data-duration="13">
     <div id="app-choice-frame" class="frame">
       <div id="app-choice-w0" class="layer" style="z-index:1">
-        <video id="app-choice-rec0" class="clip rec" data-start="0" data-duration="7" data-media-start="2" data-track-index="0" src="assets/app/REC-K2.mp4" muted playsinline></video>
+        <video id="app-choice-rec0" class="clip rec" data-start="0" data-duration="13" data-media-start="1.6" data-track-index="0" src="assets/app/REC-K1.mp4" muted playsinline></video>
       </div>
     </div>
-    <p id="app-choice-cap0" class="clip cap" data-start="0" data-duration="7" data-track-index="1">웹앱에서는 이렇게 고릅니다.</p>
-    <p id="app-choice-cap1" class="clip cap" data-start="0" data-duration="7" data-track-index="1">선택에 따라 하루가 달라집니다.</p>
+    <p id="app-choice-cap0" class="clip cap" data-start="0" data-duration="13" data-track-index="1">당신의 선택이 코피의 하루를 어떻게 바꿀까요?</p>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#app-choice-frame", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.inOut" }, 0);
     tl.fromTo("#app-choice-cap0", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.3);
-    tl.to("#app-choice-cap0", { opacity: 0, duration: 0.2, ease: "power2.in" }, 3.35);
-    tl.fromTo("#app-choice-cap1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 3.6);
-    tl.to("#app-choice-cap1", { opacity: 0, duration: 0.2, ease: "power2.in" }, 6.75);
+    tl.to("#app-choice-cap0", { opacity: 0, duration: 0.2, ease: "power2.in" }, 12.75);
     window.__timelines["app-choice"] = tl;
   </script>
 </template>
