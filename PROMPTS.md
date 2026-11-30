@@ -1547,3 +1547,16 @@
 - 검증 — `trailer-v4-kofi.mp4`에서 추출한 구간별 프레임(`19.8s`, `23s`, `26.5s`, `29s`, `33s`, `36.8s`, `40s`)의 실제 화면 전환 시각과 14개 클립의 시작·종료 시각이 겹치거나 밀리지 않음을 대조 확인 완료. 문서 전용 수정으로 앱 화면 전후 촬영 비대상, `git diff --check` 통과. 대화 캡처는 격리 환경으로 대기 상태 유지.
 - 남은 항목 — 확정된 14개 클립(`s01-open` ~ `s10-title`)을 Gemini TTS로 생성하고 HeyGen 배경음악과 함께 `video/trailer/`에 배치해 오디오 통합본 렌더링.
 - 변경 파일 — `video/TRAILER-PLAN-KOFI.md`, `video/CHECKLIST.md`, `video/README.md`, `PROMPTS.md`.
+
+
+## 2026-11-30-trailer-v4-tts-voice
+
+- 실제 요청 — “tts 음원을 만들자. 이 앱의 테마에 맞는 차분한 남성 목소리, 캠페인 광고에 어울릴법한 목소리와 억양과 톤으로”
+- 변경 이유와 한 일 — [video/TRAILER-PLAN-KOFI.md](video/TRAILER-PLAN-KOFI.md) 5.4절의 14개 시간대별 나레이션 대본을 바탕으로, 도덕·인권 수업용 웹앱 「다른 곳의 하루」의 다큐멘터리·공익 캠페인 분위기에 어울리는 깊고 차분한 남성 목소리(`Charon`, `gemini-3.8-flash-tts`)와 클립별 억양·호흡 지시(`style`)를 담은 [`video/trailer/audio_request.json`](video/trailer/audio_request.json)을 작성하고 HyperFrames 공유 오디오 엔진(`audio.mjs --only tts`)으로 14개 WAV 음원(`video/trailer/assets/voice/s01-open.wav` ~ `s10-title.wav`)과 [`video/trailer/audio_meta.json`](video/trailer/audio_meta.json)을 생성했다.
+  - 1차 실행에서 Tier 1 분당 10회 호출 제한(HTTP 429)으로 대기한 마지막 3개 클립(`s08c-let`, `s09-sione`, `s10-title`)을 2차 실행으로 마저 생성하고, 1차에서 문장 사이 쉼이 길었던 3개 클립(`s03-kofi` 7.25s → 7.16s, `s04-sit` 8.07s → 7.08s, `s06a-ask1` 6.14s → 5.04s)의 호흡 지시를 더 간결하게 다듬어 재생성했다.
+  - 생성된 14개 WAV 파일(24kHz 16-bit mono, 총 `65.23s`)의 실측 길이와 장면별 권장 재생 배속(`data-playback-rate`)을 [video/TRAILER-PLAN-KOFI.md](video/TRAILER-PLAN-KOFI.md) 5.4절 표에 기록했다.
+- 검증
+  - 14개 WAV 클립 전체 `ffprobe` 길이 측정 및 직접 청취 검수 완료: 지시문(`style`)이 음성으로 읽힌 오류 0건, "AI"(`에이아이`), "열세 살 코피", "카카오 밭과 교실 사이", "신문 기사로 알리고 / 정책 제안서로 바꿀 길을 내고 / 편지로 마음을 전합니다" 등 모든 한국어 발음과 캠페인 광고 톤의 차분한 남성 억양이 자연스럽게 합성됨을 확인.
+  - 앱 소스 변경이 없는 음원 생성 작업이므로 앱 화면 전후 촬영은 비대상이며, 대화 캡처는 격리 환경이어서 대기 상태를 유지한다.
+- 남은 항목 — 배경음악(HeyGen 음악 목록 또는 무료 음원) 준비 후 14개 음성 클립과 함께 `video/trailer/index.html`에 배치해 오디오 통합 트레일러 MP4 렌더링.
+- 변경 파일 — `video/trailer/audio_request.json`, `video/trailer/audio_meta.json`, `video/trailer/assets/voice/s01-open.wav` ~ `s10-title.wav` (14개), `video/trailer/.media/manifest.jsonl`, `video/trailer/.media/index.md`, `video/TRAILER-PLAN-KOFI.md`, `video/README.md`, `PROMPTS.md`.

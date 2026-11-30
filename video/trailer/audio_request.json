@@ -1,0 +1,82 @@
+{
+  "provider": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "lang": "ko",
+  "style": "Warm, calm, deep and resonant Korean male voice for a public-interest documentary campaign commercial. Thoughtful, empathetic, sincere and measured delivery with natural pauses at commas and a gentle cadence.",
+  "lines": [
+    {
+      "id": "s01-open",
+      "text": "오늘, 나와 다른 하루를 사는 사람들이 있습니다.",
+      "style": "Warm, calm, resonant Korean male campaign narrator. Begin gently after a quiet breath, pause briefly after '오늘,', and land the sentence with quiet weight."
+    },
+    {
+      "id": "s02-cast",
+      "text": "우리는 오늘, 누군가의 하루를 대신 살아 봅니다.",
+      "style": "Warm, calm, inviting Korean male campaign narrator. Sincere and reflective tone, slight pause after '우리는 오늘,'."
+    },
+    {
+      "id": "s03-kofi",
+      "text": "가나의 열세 살 코피는, 카카오 밭과 교실 사이에서 하루를 고민합니다.",
+      "style": "Calm, empathetic Korean male documentary narrator. Gentle warmth on '가나의 열세 살 코피는,', measured and clear."
+    },
+    {
+      "id": "s04-sit",
+      "text": "시험 날 아침, 밭일을 도와 달라는 아빠. 당신이라면 어떤 선택을 하시겠습니까?",
+      "style": "Calm, serious and thoughtful Korean male campaign narrator. Brief pause before the question, asking the viewer with sincere, quiet gravity."
+    },
+    {
+      "id": "s05a-talk",
+      "text": "코피가 되어 아빠와 대화하며, 오늘의 길을 직접 정해 봅니다.",
+      "style": "Warm, steady, reassuring Korean male campaign narrator. Clear and natural pacing."
+    },
+    {
+      "id": "s05b-res",
+      "text": "당신의 선택이, 코피의 하루를 바꿉니다.",
+      "style": "Calm, resonant Korean male campaign narrator. Meaningful pause after '당신의 선택이,', landing with quiet conviction."
+    },
+    {
+      "id": "s06a-ask1",
+      "text": "왜 학교 대신 밭에 갈까, 궁금한 건 AI에게 바로 묻고,",
+      "style": "Calm, thoughtful Korean male narrator. Reflective on '왜 학교 대신 밭에 갈까,', flowing naturally into the next clause."
+    },
+    {
+      "id": "s06b-ask2",
+      "text": "이어지는 질문과 실제 자료로, 문제의 원인을 깊이 알아봅니다.",
+      "style": "Calm, trustworthy, informative Korean male campaign narrator. Steady and clear."
+    },
+    {
+      "id": "s07-others",
+      "text": "다른 나라 또래들이 겪는 서로 다른 어려움도, 함께 살아 볼 수 있습니다.",
+      "style": "Warm, empathetic, expansive Korean male campaign narrator. Gentle pause at the comma."
+    },
+    {
+      "id": "s08a-art",
+      "text": "알게 된 사실은 신문 기사로 알리고,",
+      "style": "Calm, clear Korean male campaign narrator. Measured rhythm, open cadence at the end to connect to the next phrase."
+    },
+    {
+      "id": "s08b-pol",
+      "text": "정책 제안서로 바꿀 길을 내고,",
+      "style": "Calm, clear Korean male campaign narrator. Continuing the three-part campaign cadence with steady warmth."
+    },
+    {
+      "id": "s08c-let",
+      "text": "편지로 마음을 전합니다.",
+      "style": "Warm, sincere Korean male campaign narrator. Gentle and heartfelt resolution to the three-part sequence."
+    },
+    {
+      "id": "s09-sione",
+      "text": "내일, 우리들의 하루는 어떻게 될까요?",
+      "style": "Warm, hopeful yet lingering Korean male campaign narrator. Pause after '내일,', soft and resonant question that leaves an afterglow."
+    },
+    {
+      "id": "s10-title",
+      "text": "다른 곳의 하루.",
+      "style": "Deep, calm, warm Korean male campaign signature voice. Slow, quiet, memorable title sign-off."
+    }
+  ],
+  "bgm": {
+    "mode": "none"
+  }
+}

@@ -79,6 +79,7 @@ video/
 | 2026-11-28 | [trailer-kofi-conti-v4](../PROMPTS.md#2026-11-28-trailer-kofi-conti-v4) | v3.1 시청 검토 후 B안 콘티 v4(69.5초)로 수정: 12명 사진 줄 먼저, 상황·선택지 한 장면, 전체 화면 AI 대화 선택, 돌아보기 삭제, AI 조사 질문 세 개 |
 | 2026-11-28 | [trailer-v4-kofi](../PROMPTS.md#2026-11-28-trailer-v4-kofi) | 트레일러 B안 콘티 v4(69.5초, 10개 장면) 전체 화면 앱 녹화(`REC-K1`·`REC-K4`·`REC-K5~K7`) 및 16M 고화질 렌더링(`trailer-v4-kofi.mp4`, 12.69Mbps) |
 | 2026-11-28 | [trailer-v4-narration-script](../PROMPTS.md#2026-11-28-trailer-v4-narration-script) | `trailer-v4-kofi.mp4`(69.5초) 실제 화면 동작 시각에 맞춘 시간대별 나레이션 대본(14개 클립, 41.3초 발화) 설계 |
+| 2026-11-30 | [trailer-v4-tts-voice](../PROMPTS.md#2026-11-30-trailer-v4-tts-voice) | Gemini TTS(`gemini-3.8-flash-tts`, 남성 목소리 `Charon`, 공익 캠페인 광고 톤)로 나레이션 음원 14개 클립(`assets/voice/s01~s10.wav`) 생성 및 실측 검수 |
 
 ### 기록과 자료가 놓이는 곳
 
