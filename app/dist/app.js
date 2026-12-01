@@ -1132,6 +1132,8 @@ document.addEventListener('click',async e=>{
   if(a==='gallery-admin-off'){gallery.admin='';gallery.items=null;render();}
   if(a==='clear')dialog({title:'이 브라우저의 기록을 지울까요?',body:'지금 이야기와 완료 목록이 지워져요. 이미 내려받은 파일은 그대로 남아요.',ok:'지우기',cancel:'그만두기',icon:'?'}).then(ok=>{if(!ok)return;state={run:null,completed:[]};save();navigate('home');toast('이 브라우저의 기록을 지웠어요.');});
 });
+// 휴대폰: 보내기를 누르는 순간 입력칸이 포커스를 잃으면 접힌 칩이 펼쳐져 버튼이 밀리고 첫 탭이 빗나간다. 포커스를 지켜 막는다.
+document.addEventListener('mousedown',e=>{if(e.target.closest?.('#say-form button'))e.preventDefault();});
 document.addEventListener('submit',async e=>{
   if(e.target.id==='submit-form'){e.preventDefault();submitWork(current());return;}
   if(e.target.id==='admin-form'){e.preventDefault();const pw=document.querySelector('#admin-pw').value;if(!pw)return;gallery.admin=pw;gallery.items=null;closeModal();navigate('gallery');return;}
