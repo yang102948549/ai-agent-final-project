@@ -1645,7 +1645,8 @@
 - 실패·복구 — FFmpeg 9.1에서 제거된 filter_complex_script 옵션 실패 후 filter_complex 인자로 수정. PowerShell 기본 인코딩으로 한글 출력 경로가 손상돼 출력 실패한 뒤 소스 경로를 Unicode escape로 고쳐 정상 생성. 실패 시 원본 및 기존 출력 덮어쓰기 없음.
 - 대화 증거 — `local-assets/conversations/2026-12-01-process-bgm/full-screen.png`(432,049 bytes), `paseo-monitor.png`(147,726 bytes)를 저장하고 모니터 추출본 직접 확인. Paseo 두 작업과 추가 페이드 요청이 보이나 오른쪽 대화 일부가 화면 끝에서 잘려 공개 선별하지 않음. 영상 오디오 전용 작업으로 앱 전후 화면 비대상.
 - 변경 파일 — 믹스 스크립트, PROMPTS.md, video/CHECKLIST.md, video/README.md, conversations/README.md. 다른 세션의 트레일러 수정은 제외.
-- 남은 항목 — 사용자 재생 환경에서 최종 청감 확인(자동 음량·피크 검증 완료). 원격 푸시 미요청.
+- 후속 요청·검증 — “이어서 진행”, “내용 커밋 푸시”. 합성본 전체 170초를 FFmpeg로 디코딩해 오류 없이 종료(exit 0)했고 기본 동영상 플레이어로 열었다. 사용자 요청에 따라 작업 코드·기록을 원격에 반영한다. 원본 MP3 및 로컬 설정은 제외.
+- 남은 항목 — 사용자 재생 환경에서 최종 청감 확인(자동 음량·피크·전체 디코딩 검증 완료).
 
 
 ## 2026-12-01-trailer-v4-2-bgm
