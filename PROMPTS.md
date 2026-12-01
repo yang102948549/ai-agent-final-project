@@ -1646,3 +1646,22 @@
 - 대화 증거 — `local-assets/conversations/2026-12-01-process-bgm/full-screen.png`(432,049 bytes), `paseo-monitor.png`(147,726 bytes)를 저장하고 모니터 추출본 직접 확인. Paseo 두 작업과 추가 페이드 요청이 보이나 오른쪽 대화 일부가 화면 끝에서 잘려 공개 선별하지 않음. 영상 오디오 전용 작업으로 앱 전후 화면 비대상.
 - 변경 파일 — 믹스 스크립트, PROMPTS.md, video/CHECKLIST.md, video/README.md, conversations/README.md. 다른 세션의 트레일러 수정은 제외.
 - 남은 항목 — 사용자 재생 환경에서 최종 청감 확인(자동 음량·피크 검증 완료). 원격 푸시 미요청.
+
+
+## 2026-12-01-trailer-v4-2-bgm
+
+- 실제 요청
+  - “나레이션이 너무 빡빡해. 대본 다시 제시해줘 몇개는 없애야 겠어. https://youtu.be/35On8gUOD10 그리고 이건 무료음원인데 얘를 배경에 넣고 싶어.”
+  - “저 대본 수정안 내용대로 다시 영상 수정해줘”
+  - “음원은 "C:\Users\yang4\OneDrive\codex\기말과제\video\Instrumental.mp3" 이걸 삽입하자. 삽입해서 다시 렌더링 해줘. 나레이션이 묻히지 않도록 배경음 볼륨 조절을 잘해야 해”
+  - “그리고 영상이 시작할 때 음원 페이드 인 끝날 때 음원도 페이드아웃,”
+- 변경 이유와 한 일 — 14클립(50.73초/70초, 72.5%) 구성의 빡빡함을 해소하고 사용자 제공 배경음악(`video/Instrumental.mp3`)을 자연스럽게 믹스하기 위해 [video/trailer/index.html](video/trailer/index.html)과 [video/trailer/.gitignore](video/trailer/.gitignore)를 갱신해 `local-assets/video/trailer-v4-kofi.mp4`(v4.2)를 재렌더링했다.
+  - **7클립 여유형 배치 (`24.40s` 발화 / `70.0s` = 35% 발화 · 65% 여백)**: 화면 자막·영상이 충분한 S2·S5①·S6①·S7·S8 나레이션을 비우고 핵심 7클립(`s01`, `s03`, `s04`, `s05b`, `s06b`, `s09`, `s10`)만 `1.0x` 원음으로 유지.
+  - **구간별 실측 기반 자동 덕킹 + 보컬 EQ + 페이드인/아웃**: `video/Instrumental.mp3`(207.93s, 전체 `-10.3 LUFS`)를 `video/trailer/assets/music/bgm.mp3`(Git 제외)로 복사하고, `0–70s` 구간 음량 변화(`0–20s -18.6dB` → `20–50s -14.4dB` → `50–70s -12.5dB`)를 실측해 발화 중 `v=0.10~0.18` / 여백 `v=0.24~0.40` 자동 덕킹(`data-automation`), 시작 `0.6s` 페이드인(`data-fade-in="0.6"`), 마무리 `2.4s` 페이드아웃(`data-fade-out="2.4"`), `<hf-audio-group id="music">`(highpass 45Hz + peaking 1.8kHz -2.5dB 보컬 포켓 + limiter -2dB)을 적용했다.
+  - **고화질 렌더링**: `--fps 30 --quality delivery --video-bitrate 16M --max-bitrate 24M --video-frame-format png --resolution 1080p`로 `local-assets/video/trailer-v4-kofi.mp4` 재생성.
+- 검증
+  - `hyperframes lint`: 오류 0건 통과.
+  - `ffprobe` & EBU R128 실측: `1920×1080`, `30fps`, `h264`, `yuv420p`, **`70.00s`**, **`107.8 MB`** (`113,026,645 B`), 전체 비트레이트 **`12.92 Mbps`** (AAC 48kHz 2ch `192 kbps`), 통합 음량 **`-19.2 LUFS`** · True Peak **`-1.0 dBTP`** · LRA **`10.8 LU`**.
+  - 실제 믹스 오디오 청취 검수: 최종 MP4에서 3구간(`0–12s`, `27–38s`, `58–70s`) WAV를 추출해 직접 청취한 결과, 시작 페이드인·발화 중 음성 명료도·여백 구간 음악 상승·마무리 페이드아웃 모두 자연스러움을 확인 완료. 앱 소스 변경이 없는 영상 제작 작업이므로 앱 화면 전후 촬영 비대상, 대화 캡처는 격리 세션으로 대기 유지.
+- 남은 항목 — 최종 제출 전 `Instrumental.mp3` 공개 업로드 허용 여부 최종 확인, 로컬 커밋(`82990a0`, `34fda38`, 이번 커밋) 원격 푸시.
+- 변경 파일 — `video/trailer/index.html`, `video/trailer/.gitignore`, `video/trailer/REVIEW.md`, `video/TRAILER-PLAN-KOFI.md`, `video/CHECKLIST.md`, `video/README.md`, `PROMPTS.md` (`video/Instrumental.mp3` 및 `assets/music/bgm.mp3`, `local-assets/video/trailer-v4-kofi.mp4`는 Git 미포함).
