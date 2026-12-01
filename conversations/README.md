@@ -68,3 +68,7 @@ Paseo의 대화·코드 작업·실행 결과가 함께 보이는 실제 창을 
 ## 앱 소개 구성 — 2026-12-01-readme-tour
 
 [작업 기록](../PROMPTS.md#2026-12-01-readme-tour). GitHub 방문자가 실제 화면으로 앱을 이해하도록 README를 인물 선택·체험·돌아보기·글쓰기 순서로 구성했다. 2026-12-01 21:41 KST Paseo 모니터 캡처(1920×1080)는 `local-assets/conversations/2026-12-01-readme-tour/paseo-monitor.png`에 보존했다. 로컬 경로·작업 목록이 보여 공개 선별은 하지 않았다. [README 소개 화면](../README.md#화면으로-따라가는-수업).
+
+## 영상 음악·페이드 결정 — 2026-12-01-process-bgm
+
+[작업 기록](../PROMPTS.md#2026-12-01-process-bgm). 사용자 지정 Instrumental.mp3를 나레이션 아래 낮게 깔고, 도입·종료 페이드를 적용해 별도 파일로 저장했다. 로컬 대화 증거: `local-assets/conversations/2026-12-01-process-bgm/paseo-monitor.png` (오른쪽 대화 일부 잘림으로 공개 선별 제외).

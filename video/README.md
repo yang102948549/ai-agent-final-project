@@ -97,3 +97,7 @@ video/
 | 앱 화면 녹화 원본 | `local-assets/video/app-recordings/` — `node video/trailer/tools/record-app.mjs`로 다시 녹화 | 제외 |
 | 트레일러 HyperFrames 프로젝트 | [trailer/](trailer/) — 클립은 `bash video/trailer/tools/prepare-assets.sh`로 다시 만든다 | 커밋(클립 제외) |
 | 렌더링한 MP4 | `local-assets/video/` | 제외 |
+
+### 과정 소개 영상 BGM 합성본 (2026-12-01)
+
+`local-assets/video/작업+음원(1201).mp4` — 원본을 보존한 170초 BGM 합성본. 사용자 제공 `video/Instrumental.mp3`에 발화 구간 음량 조절과 시작 1.2초·끝 3초 페이드를 적용했다. 재현: `node video/process/tools/mix-bgm.cjs` (동명 결과가 있으면 중단). [상세 기록](../PROMPTS.md#2026-12-01-process-bgm).

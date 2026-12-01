@@ -1635,3 +1635,14 @@
   - 육안·청취 검수: 재생성 7개 WAV 전수 청취 통과, 스냅숏 6장 및 최종 MP4 추출 100% 프레임 3장(`12s`, `66.5s`, `69.9s`) 직접 열어 S3 문구·S10 AI 음성 표기·암전 페이드아웃 확인 완료. 앱 소스 변경이 없는 영상 제작 작업이므로 앱 전후 촬영 비대상, 대화 캡처는 격리 세션으로 대기 유지.
 - 남은 항목 — YouTube Studio 오디오 보관함(`저작자 표시 불필요` 무료 MP3) 또는 HeyGen BGM 확보 시 트레일러·과정 소개 영상 두 편에 덕킹 믹스 추가(선택).
 - 변경 파일 — `video/trailer/index.html`, `video/trailer/audio_request.json`, `video/trailer/audio_meta.json`, `video/trailer/assets/voice/` (7개 WAV 갱신), `video/trailer/.media/*`, `video/trailer/compositions/opening.html`, `kofi.html`, `finale.html`, `video/trailer/tools/build-scenes.mjs`, `video/trailer/REVIEW.md`, `video/TRAILER-PLAN-KOFI.md`, `video/CHECKLIST.md`, `video/README.md`, `PROMPTS.md` (완성 MP4는 Git 제외 `local-assets/video/trailer-v4-kofi.mp4`).
+
+## 2026-12-01-process-bgm
+
+- 실제 요청 — “작업 영상 만들어진 거에 배경음악은 … video\Instrumental.mp3 이걸로 넣어줘. 나레이션이 묻히지 않도록 볼륨 조절을 잘 해서. 파일은 덮어쓰는게 아니라 작업+음원(1201) 의 제목으로 해줘”; 추가 지시 “영상이 시작할 때 음원 페이드인, 끝날 때 음원 페이드 아웃 적용”.
+- 변경 — FFmpeg 후처리 스크립트 `video/process/tools/mix-bgm.cjs`로 기존 `local-assets/video/process.mp4`(170초)와 사용자 제공 `video/Instrumental.mp3`(207.934667초)를 합성. 별도 결과 `local-assets/video/작업+음원(1201).mp4` 생성, 원본 보존 및 결과 파일 존재 시 덮어쓰기 거부. 음악 원본은 공개 커밋에서 제외.
+- 믹스 — 음악을 -23 LUFS로 먼저 정규화하고, 18개 음성 타이밍을 바탕으로 짧은 공백을 합친 14개 구간에서 gain 0.4, 긴 공백에서 0.8 적용. 발화 전 0.25초 하강·이후 0.8초 복귀, 음악 2.5kHz -3dB 조절. 음악 시작 0~1.2초 페이드인, 끝 167~170초 페이드아웃. 전체 2-pass loudnorm 후 AAC 320k/48kHz 스테레오. 영상은 stream copy.
+- 검증 — ffprobe: 170.000초, 1920×1080/30fps, 120,044,527 bytes. 최종 측정 -16.02 LUFS, true peak -1.49 dBTP, LRA 6.90 LU. 원본과 결과의 영상 스트림 SHA256 모두 `d86897d46e717cee754749ddf5018f113c30db38f0eb0d2670cf33c0e5f3c487`로 일치해 화면·화질 보존 확인. 근거 `local-assets/video/process-bgm-1201/verification.json`, `mix-filter.txt`, `listen.wav`(42~54초). 청취용 WAV 도구 전달은 환경의 audio input 미지원으로 직접 청취 불가; 수치 검증과 실제 청취를 구별한다.
+- 실패·복구 — FFmpeg 9.1에서 제거된 filter_complex_script 옵션 실패 후 filter_complex 인자로 수정. PowerShell 기본 인코딩으로 한글 출력 경로가 손상돼 출력 실패한 뒤 소스 경로를 Unicode escape로 고쳐 정상 생성. 실패 시 원본 및 기존 출력 덮어쓰기 없음.
+- 대화 증거 — `local-assets/conversations/2026-12-01-process-bgm/full-screen.png`(432,049 bytes), `paseo-monitor.png`(147,726 bytes)를 저장하고 모니터 추출본 직접 확인. Paseo 두 작업과 추가 페이드 요청이 보이나 오른쪽 대화 일부가 화면 끝에서 잘려 공개 선별하지 않음. 영상 오디오 전용 작업으로 앱 전후 화면 비대상.
+- 변경 파일 — 믹스 스크립트, PROMPTS.md, video/CHECKLIST.md, video/README.md, conversations/README.md. 다른 세션의 트레일러 수정은 제외.
+- 남은 항목 — 사용자 재생 환경에서 최종 청감 확인(자동 음량·피크 검증 완료). 원격 푸시 미요청.
