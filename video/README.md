@@ -82,6 +82,7 @@ video/
 | 2026-11-30 | [trailer-v4-tts-voice](../PROMPTS.md#2026-11-30-trailer-v4-tts-voice) | Gemini TTS(`gemini-3.8-flash-tts`, 남성 목소리 `Charon`, 공익 캠페인 광고 톤)로 나레이션 음원 14개 클립(`assets/voice/s01~s10.wav`) 생성 및 실측 검수 |
 | 2026-12-01 | [process-conti-v2-tts](../PROMPTS.md#2026-12-01-process-conti-v2-tts) | 완료된 6일·109커밋 기록 반영, 트레일러와 동일한 Gemini TTS(`Charon`) 18클립·BGM 양식, 4대 AI 도구 시각 안내, 숫자 카운트업으로 과정 소개 영상 콘티 v2(2분 45초) 재구성 |
 | 2026-12-01 | [process-v1-tts](../PROMPTS.md#2026-12-01-process-v1-tts) | 과정 소개 영상 본편 v1 제작: Gemini TTS(`Charon`) 18클립 생성·전수 청취 검수, 10개 씬(`170.0초 · 2분 50초`) 구현, 고화질 `process.mp4`(111.0 MB, `-14.3 LUFS`) 렌더·검수 |
+| 2026-12-01 | [trailer-v4-1-tts](../PROMPTS.md#2026-12-01-trailer-v4-1-tts) | 트레일러 v4.1 TTS 통합본 제작: 초과 7클립 간결화·코피 “밭일과 학업 사이” 반영·S10 AI 음성 표기 추가, 14클립 `1.0x` 원음 통합 `trailer-v4-kofi.mp4`(70.0초, 107.4 MB, `-14.8 LUFS`) 렌더·검수 |
 
 ### 기록과 자료가 놓이는 곳
 

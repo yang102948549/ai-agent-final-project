@@ -15,3 +15,10 @@
 {"id":"voice_015","type":"voice","path":"assets/voice/s08c-let.wav","source":"generated","description":"편지로 마음을 전합니다.","duration":2.7,"provenance":{"provider":"gemini","prompt":"편지로 마음을 전합니다."}}
 {"id":"voice_016","type":"voice","path":"assets/voice/s09-sione.wav","source":"generated","description":"내일, 우리들의 하루는 어떻게 될까요?","duration":3.9,"provenance":{"provider":"gemini","prompt":"내일, 우리들의 하루는 어떻게 될까요?"}}
 {"id":"voice_017","type":"voice","path":"assets/voice/s10-title.wav","source":"generated","description":"다른 곳의 하루.","duration":1.9,"provenance":{"provider":"gemini","prompt":"다른 곳의 하루."}}
+{"id":"voice_018","type":"voice","path":"assets/voice/s03-kofi.wav","source":"generated","description":"열세 살 코피는, 밭일과 학업 사이에서 고민합니다.","duration":4.5,"provenance":{"provider":"gemini","prompt":"열세 살 코피는, 밭일과 학업 사이에서 고민합니다."}}
+{"id":"voice_019","type":"voice","path":"assets/voice/s04-sit.wav","source":"generated","description":"당신이라면, 어떤 선택을 하시겠습니까?","duration":3.5,"provenance":{"provider":"gemini","prompt":"당신이라면, 어떤 선택을 하시겠습니까?"}}
+{"id":"voice_020","type":"voice","path":"assets/voice/s05b-res.wav","source":"generated","description":"당신의 선택이, 코피의 하루를 바꿉니다.","duration":3.6,"provenance":{"provider":"gemini","prompt":"당신의 선택이, 코피의 하루를 바꿉니다."}}
+{"id":"voice_021","type":"voice","path":"assets/voice/s06a-ask1.wav","source":"generated","description":"궁금한 건 AI에게 바로 묻고,","duration":2.4,"provenance":{"provider":"gemini","prompt":"궁금한 건 AI에게 바로 묻고,"}}
+{"id":"voice_022","type":"voice","path":"assets/voice/s06b-ask2.wav","source":"generated","description":"실제 자료로, 문제의 원인을 알아봅니다.","duration":2.8,"provenance":{"provider":"gemini","prompt":"실제 자료로, 문제의 원인을 알아봅니다."}}
+{"id":"voice_023","type":"voice","path":"assets/voice/s08a-art.wav","source":"generated","description":"신문 기사로 알리고,","duration":1.7,"provenance":{"provider":"gemini","prompt":"신문 기사로 알리고,"}}
+{"id":"voice_024","type":"voice","path":"assets/voice/s08b-pol.wav","source":"generated","description":"정책 제안서로 바꿀 길을 내고,","duration":2.8,"provenance":{"provider":"gemini","prompt":"정책 제안서로 바꿀 길을 내고,"}}

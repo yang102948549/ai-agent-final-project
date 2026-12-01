@@ -3,7 +3,7 @@
   "tts_model": "gemini-3.8-flash-tts",
   "voice": "Charon",
   "lang": "ko",
-  "style": "Warm, calm, deep and resonant Korean male voice for a public-interest documentary campaign commercial. Thoughtful, empathetic, sincere and measured delivery with natural pauses at commas and a gentle cadence.",
+  "style": "Warm, calm, deep and resonant Korean male voice for a public-interest documentary campaign commercial. Thoughtful, empathetic, sincere and crisp delivery with brief natural pauses at commas and clear pacing.",
   "lines": [
     {
       "id": "s01-open",
@@ -17,13 +17,13 @@
     },
     {
       "id": "s03-kofi",
-      "text": "가나의 열세 살 코피는, 카카오 밭과 교실 사이에서 하루를 고민합니다.",
-      "style": "Calm, empathetic Korean male documentary narrator. Gentle warmth on '가나의 열세 살 코피는,', measured and clear."
+      "text": "열세 살 코피는, 밭일과 학업 사이에서 고민합니다.",
+      "style": "Calm, empathetic Korean male documentary narrator. Clear, concise pacing without lingering too long, natural brief pause after '열세 살 코피는,'."
     },
     {
       "id": "s04-sit",
-      "text": "시험 날 아침, 밭일을 도와 달라는 아빠. 당신이라면 어떤 선택을 하시겠습니까?",
-      "style": "Calm, serious and thoughtful Korean male campaign narrator. Brief pause before the question, asking the viewer with sincere, quiet gravity."
+      "text": "당신이라면, 어떤 선택을 하시겠습니까?",
+      "style": "Calm, serious and thoughtful Korean male campaign narrator. Clean, direct pacing, brief pause after '당신이라면,', asking with quiet gravity."
     },
     {
       "id": "s05a-talk",
@@ -33,17 +33,17 @@
     {
       "id": "s05b-res",
       "text": "당신의 선택이, 코피의 하루를 바꿉니다.",
-      "style": "Calm, resonant Korean male campaign narrator. Meaningful pause after '당신의 선택이,', landing with quiet conviction."
+      "style": "Calm, resonant Korean male campaign narrator. Crisp, concise delivery with a very short pause after '당신의 선택이,', finishing cleanly within 3.2 seconds."
     },
     {
       "id": "s06a-ask1",
-      "text": "왜 학교 대신 밭에 갈까, 궁금한 건 AI에게 바로 묻고,",
-      "style": "Calm, thoughtful Korean male narrator. Reflective on '왜 학교 대신 밭에 갈까,', flowing naturally into the next clause."
+      "text": "궁금한 건 AI에게 바로 묻고,",
+      "style": "Calm, clear, concise Korean male narrator. Natural flow, pronounce 'AI' as '에이아이', finishing cleanly within 2.8 seconds."
     },
     {
       "id": "s06b-ask2",
-      "text": "이어지는 질문과 실제 자료로, 문제의 원인을 깊이 알아봅니다.",
-      "style": "Calm, trustworthy, informative Korean male campaign narrator. Steady and clear."
+      "text": "실제 자료로, 문제의 원인을 알아봅니다.",
+      "style": "Calm, trustworthy, informative Korean male narrator. Crisp and clear pacing, finishing cleanly within 3.8 seconds."
     },
     {
       "id": "s07-others",
@@ -52,13 +52,13 @@
     },
     {
       "id": "s08a-art",
-      "text": "알게 된 사실은 신문 기사로 알리고,",
-      "style": "Calm, clear Korean male campaign narrator. Measured rhythm, open cadence at the end to connect to the next phrase."
+      "text": "신문 기사로 알리고,",
+      "style": "Calm, clear, crisp Korean male campaign narrator. Concise delivery, open cadence at the end, finishing within 2.3 seconds."
     },
     {
       "id": "s08b-pol",
       "text": "정책 제안서로 바꿀 길을 내고,",
-      "style": "Calm, clear Korean male campaign narrator. Continuing the three-part campaign cadence with steady warmth."
+      "style": "Calm, clear, crisp Korean male campaign narrator. Concise, steady rhythm without long pauses, finishing within 2.9 seconds."
     },
     {
       "id": "s08c-let",

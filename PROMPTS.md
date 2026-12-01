@@ -1617,3 +1617,21 @@
   - 육안·청취 검수: 18개 WAV 전수 청취 통과, 스냅숏 20장(접촉 시트 3장 + 핵심 원본) 및 최종 MP4 추출 100% 해상도 프레임 5장(`30.5s`, `96s`, `136s`, `154s`, `169.9s`) 직접 열어 4대 도구 바·`P06` 배지 비겹침·`P09` 숫자 카운트업 최종값·마지막 암전 페이드아웃 확인 완료. 앱 소스 변경이 없는 영상 제작 작업이므로 앱 화면 전후 촬영 비대상, 대화 캡처는 격리 세션으로 대기 유지.
 - 남은 항목 — HeyGen 무료 로그인(`! npx hyperframes auth login`) 후 트레일러·과정 소개 영상 두 편에 HeyGen 카탈로그 BGM 덕킹 믹스 추가(선택: 현재 TTS 단독으로도 완결 재생 가능).
 - 변경 파일 — `video/process/index.html`, `video/process/audio_request.json`, `video/process/audio_meta.json`, `video/process/assets/voice/p01~p10.wav` (18개), `video/process/tools/prepare-assets.mjs`, `video/process/tools/build-scenes.mjs`, `video/process/compositions/p01~p10.html` (10개, 구 `proto-v2-flow.html` 삭제), `video/process/REVIEW.md`, `video/CHECKLIST.md`, `video/README.md`, `PROMPTS.md` (완성 MP4는 Git 제외 `local-assets/video/process.mp4`).
+
+
+## 2026-12-01-trailer-v4-1-tts
+
+- 실제 요청
+  - “이제 트레일러 영상 tts 대본도 확인해보자. 현재 영상과 대본이 잘 맞는지 다시 검토”
+  - “열세 살 코피는, 밭과 교실 사이에서 고민합니다. 는 열세 살 코피는 밭일과 학업 사이에서 고민합니다로 바꾸자. 간결하게 다듬되 메세지는 명확해야 해. 이제 대본을 넣은 영상으로 다시 제작하자. 그리고 음원은 유튜브 음원을 활용할 수 있는지 검토해줘”
+- 변경 이유와 한 일 — 기존 14개 TTS 음원(`65.23s`)과 `trailer-v4-kofi.mp4`(69.5초) 실제 프레임을 대조한 결과, S1·S3(`7.16s`)·S4(`7.08s`)·S5②·S6·S8 등 6개 클립이 컷 길이를 초과하고 S10 AI 음성 표기가 빠져 있었다.
+  - **7개 클립 간결화 재생성 (`video/trailer/audio_request.json`, `audio_meta.json`, `assets/voice/`)**: 화면 글과 중복되는 구절을 덜어 `s03-kofi`(4.54s, “열세 살 코피는, 밭일과 학업 사이에서 고민합니다.”), `s04-sit`(3.45s, “당신이라면, 어떤 선택을 하시겠습니까?”), `s05b-res`(3.60s), `s06a-ask1`(2.40s, “궁금한 건 AI에게 바로 묻고,”), `s06b-ask2`(2.78s, “실제 자료로, 문제의 원인을 알아봅니다.”), `s08a-art`(1.69s, “신문 기사로 알리고,”), `s08b-pol`(2.79s, “정책 제안서로 바꿀 길을 내고,”)을 재생성해 전체 발화 길이를 `65.23s → 50.73s`로 정리하고 7개 전수 청취 검수를 마쳤다.
+  - **14클립 `1.0x` 원음 통합 및 씬 보정 (`opening.html`, `build-scenes.mjs`, `index.html`)**: S1 `opening.html`만 `4.0s → 4.5s`로 `0.5s` 확장해 총 `70.0초`(2,100f @ 30fps)로 맞추고, 14개 전 클립을 배속 없이 `1.0x` 원음과 `<hf-audio-group id="voiceover">`(highpass 80Hz + limiter -1dB)로 배치했다. S3 화면 자막을 “밭일과 학업 사이에서”로 통일하고 S10 `finale.html` 우측 하단에 `목소리: AI 음성 (Gemini TTS)`를 추가했다.
+  - **고화질 렌더링**: `--fps 30 --quality delivery --video-bitrate 16M --max-bitrate 24M --video-frame-format png --resolution 1080p`로 `local-assets/video/trailer-v4-kofi.mp4` 재생성.
+- 검증
+  - `hyperframes check --json`: 전 항목(`lint` · `runtime` · `layout` · `contrast` · `craft` · `audio`) **오류 0건** 통과.
+  - `ffprobe` 실측: `1920×1080`, `30fps`, `h264`, `yuv420p`, **`70.00s` (1분 10.0초)**, **`107.4 MB`** (`112,567,019 B`), 전체 비트레이트 **`12.86 Mbps`** (비디오 `12.72 Mbps`, AAC `48kHz` `2ch` `141 kbps`).
+  - 음량(EBU R128 `loudnorm`): **`-14.8 LUFS`** · True Peak **`-1.0 dBTP`** · LRA **`7.1 LU`** (기준 통과).
+  - 육안·청취 검수: 재생성 7개 WAV 전수 청취 통과, 스냅숏 6장 및 최종 MP4 추출 100% 프레임 3장(`12s`, `66.5s`, `69.9s`) 직접 열어 S3 문구·S10 AI 음성 표기·암전 페이드아웃 확인 완료. 앱 소스 변경이 없는 영상 제작 작업이므로 앱 전후 촬영 비대상, 대화 캡처는 격리 세션으로 대기 유지.
+- 남은 항목 — YouTube Studio 오디오 보관함(`저작자 표시 불필요` 무료 MP3) 또는 HeyGen BGM 확보 시 트레일러·과정 소개 영상 두 편에 덕킹 믹스 추가(선택).
+- 변경 파일 — `video/trailer/index.html`, `video/trailer/audio_request.json`, `video/trailer/audio_meta.json`, `video/trailer/assets/voice/` (7개 WAV 갱신), `video/trailer/.media/*`, `video/trailer/compositions/opening.html`, `kofi.html`, `finale.html`, `video/trailer/tools/build-scenes.mjs`, `video/trailer/REVIEW.md`, `video/TRAILER-PLAN-KOFI.md`, `video/CHECKLIST.md`, `video/README.md`, `PROMPTS.md` (완성 MP4는 Git 제외 `local-assets/video/trailer-v4-kofi.mp4`).

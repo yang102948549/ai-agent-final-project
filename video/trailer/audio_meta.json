@@ -28,13 +28,13 @@
     {
       "id": "s03-kofi",
       "path": "assets/voice/s03-kofi.wav",
-      "duration_s": 7.16,
+      "duration_s": 4.54,
       "words": []
     },
     {
       "id": "s04-sit",
       "path": "assets/voice/s04-sit.wav",
-      "duration_s": 7.08,
+      "duration_s": 3.45,
       "words": []
     },
     {
@@ -46,19 +46,19 @@
     {
       "id": "s05b-res",
       "path": "assets/voice/s05b-res.wav",
-      "duration_s": 4.06,
+      "duration_s": 3.6,
       "words": []
     },
     {
       "id": "s06a-ask1",
       "path": "assets/voice/s06a-ask1.wav",
-      "duration_s": 5.04,
+      "duration_s": 2.4,
       "words": []
     },
     {
       "id": "s06b-ask2",
       "path": "assets/voice/s06b-ask2.wav",
-      "duration_s": 5.56,
+      "duration_s": 2.78,
       "words": []
     },
     {
@@ -70,13 +70,13 @@
     {
       "id": "s08a-art",
       "path": "assets/voice/s08a-art.wav",
-      "duration_s": 3.36,
+      "duration_s": 1.69,
       "words": []
     },
     {
       "id": "s08b-pol",
       "path": "assets/voice/s08b-pol.wav",
-      "duration_s": 3.49,
+      "duration_s": 2.79,
       "words": []
     },
     {
@@ -99,5 +99,5 @@
     }
   ],
   "sfx": [],
-  "total_duration_s": 65.23
+  "total_duration_s": 50.73
 }

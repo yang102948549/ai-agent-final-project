@@ -109,7 +109,7 @@ const PERSON_CSS = `    .stage { position: absolute; inset: 0; background: #f4f3
       </div>
       <div id="kofi-text" class="clip text" data-start="0" data-duration="${dur}" data-track-index="1">
         <p id="kofi-place" class="place">가나 카카오 마을</p>
-        <p id="kofi-line" class="line">열세 살 코피는 카카오 밭과 교실 사이에서 하루를 고민합니다.</p>
+        <p id="kofi-line" class="line">열세 살 코피는 밭일과 학업 사이에서 하루를 고민합니다.</p>
         <i id="kofi-band" class="band" style="background:#86552a"></i>
       </div>
     </div>`;
@@ -300,6 +300,7 @@ ${cols}
     .title-box { position: absolute; left: 110px; top: 604px; width: 1700px; text-align: center; }
     .sub { font-size: 36px; font-weight: 500; color: #5c5c5c; letter-spacing: -0.01em; line-height: 1.3; }
     .main { margin-top: 16px; font-size: 112px; font-weight: 700; color: #111111; letter-spacing: -0.04em; line-height: 1.1; }
+    .voice-credit { position: absolute; right: 64px; bottom: 38px; font-size: 18px; font-weight: 500; color: #66655f; letter-spacing: -0.01em; }
     .fadeout { position: absolute; inset: 0; background: #000000; opacity: 0; pointer-events: none; z-index: 90; }`;
   const photos = HERO.map((c) => `        <figure class="hero-photo">
           <img src="assets/cast/${c.id}.jpg" alt="${c.name}" />
@@ -314,12 +315,14 @@ ${photos}
       <p id="fin-sub" class="sub">도덕 · 인권 수업용</p>
       <h1 id="fin-main" class="main">다른 곳의 하루</h1>
     </div>
+    <p id="fin-voice" class="voice-credit" data-layout-ignore>목소리: AI 음성 (Gemini TTS)</p>
     <div id="fin-black" class="fadeout"></div>`;
   const tw = [
     `tl.fromTo("#fin-hero", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 0);`,
     `tl.fromTo("#fin-track", { x: 0 }, { x: -140, duration: ${dur}, ease: "none" }, 0);`,
     IN("#fin-sub", 1.0),
     IN("#fin-main", 1.0),
+    `tl.fromTo("#fin-voice", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 1.2);`,
     `tl.fromTo("#fin-black", { opacity: 0 }, { opacity: 1, duration: 1.1, ease: "power2.inOut" }, 4.4);`,
   ];
   writeFileSync(join(DIR, "finale.html"), file("finale", dur, CSS, body, tw));
