@@ -937,6 +937,8 @@ function submitBox(){
     <div class="sub-go"><button class="btn big" type="submit"${submitting?' disabled':''}>${submitting?'제출하는 중…':done?'다시 제출하기':'제출하기'}</button>${done?`<span class="sub-done">✓ ${new Date(done).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}에 제출했어요</span><button type="button" class="btn ghost" data-nav="gallery">갤러리 보기</button>`:''}</div>
   </form>`;
 }
+// 연결이 끊기면 브라우저가 내는 영어 오류(Failed to fetch 등) 대신 우리말 안내를 보여 준다.
+const fetchOr=(message,...args)=>fetch(...args).catch(()=>{throw new Error(message);});
 async function submitWork(c){
   const me=meOf(),f=fields(),fm=fmtOf();
   const grade=Number(me.grade),cls=Number(me.cls),num=Number(me.num),name=String(me.name||'').trim();
@@ -945,7 +947,7 @@ async function submitWork(c){
   const data=Object.fromEntries([...fm.fields.map(([n])=>n),'question','notes','feeling','constraint'].map(k=>[k,f[k]||'']));
   data.choices=state.run.choices;
   try{
-    const res=await fetch(GALLERY_PATH,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'submit',sub:{grade,cls,num,name,cid:c.id,format:f.format,data}})});
+    const res=await fetchOr('서버에 연결하지 못했어요. 쓴 글은 그대로 있으니 인터넷 연결을 확인하고 다시 제출해 주세요.',GALLERY_PATH,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'submit',sub:{grade,cls,num,name,cid:c.id,format:f.format,data}})});
     const out=await res.json().catch(()=>({}));
     if(!res.ok)throw new Error({bad_number:'학년·반·번호를 확인해 주세요.',bad_name:'이름은 10자 안으로, 기호 없이 적어 주세요.',empty_field:'빈칸이 있어요. 결과물을 먼저 채워 주세요.',not_configured:'이 사이트에서는 갤러리를 쓸 수 없어요.',rate_limited:'잠시 뒤에 다시 제출해 주세요.'}[out?.error?.code]||'제출하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
     state.run.submittedAt=new Date().toISOString();gallery.items=null;toast(out.replaced?'다시 제출했어요. 갤러리의 글이 바뀌었어요.':'제출했어요! 갤러리에서 볼 수 있어요.');
@@ -960,13 +962,15 @@ const VOTER_KEY='anotherday-voter';
 function voterId(){let v='';try{v=localStorage.getItem(VOTER_KEY)||'';}catch{}if(!/^[A-Za-z0-9-]{8,64}$/.test(v)){v=(crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join(''));try{localStorage.setItem(VOTER_KEY,v);}catch{}}return v;}
 async function loadGallery(){
   if(gallery.loading)return;gallery.loading=true;gallery.error='';
+  const offline='갤러리에 연결하지 못했어요. 인터넷 연결을 확인하고 새로고침을 눌러 주세요.';
   try{
     const res=gallery.admin
-      ?await fetch(GALLERY_PATH,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'list',admin:gallery.admin,voter:voterId()})})
-      :await fetch(`${GALLERY_PATH}?voter=${encodeURIComponent(voterId())}`,{cache:'no-store'});
+      ?await fetchOr(offline,GALLERY_PATH,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'list',admin:gallery.admin,voter:voterId()})})
+      :await fetchOr(offline,`${GALLERY_PATH}?voter=${encodeURIComponent(voterId())}`,{cache:'no-store'});
     const out=await res.json().catch(()=>({}));
     if(!res.ok){if(out?.error?.code==='bad_admin'){gallery.admin='';throw new Error('교사 비밀번호가 맞지 않아요.');}throw new Error(out?.error?.code==='not_configured'?'이 사이트에서는 갤러리를 쓸 수 없어요.':'갤러리를 불러오지 못했어요.');}
-    gallery.items=Array.isArray(out.items)?out.items:[];
+    if(!Array.isArray(out.items))throw new Error('갤러리를 불러오지 못했어요.');
+    gallery.items=out.items;
   }catch(err){gallery.error=err.message;if(!gallery.items)gallery.items=[];}
   gallery.loading=false;if(view==='gallery')render();
 }
@@ -1011,7 +1015,7 @@ function galleryView(){
     <select data-gfilter="cid" aria-label="캐릭터"><option value="">모든 캐릭터</option>${cases.map(c=>`<option value="${c.id}"${F.cid===c.id?' selected':''}>${esc(c.name)} · ${esc(c.country)}</option>`).join('')}</select>
     <button class="btn ghost" data-action="gallery-reload" aria-label="갤러리 새로고침"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>새로고침</button>
   </div>
-  <p class="g-count">${gallery.loading?'불러오는 중…':`${shown.length}장`}</p>
+  <p class="g-count">${gallery.loading?'불러오는 중…':gallery.error&&!items.length?'':`${shown.length}장`}</p>
   ${gallery.error?`<p class="msg error">${esc(gallery.error)}</p>`:''}
   ${!gallery.loading&&!shown.length&&!gallery.error?'<p class="g-empty">아직 올라온 결과물이 없어요.</p>':''}
   <div class="board">${shown.map(card).join('')}</div>
