@@ -1,0 +1,74 @@
+<template>
+  <style>
+
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/PretendardVariable.woff2") format("woff2");
+      font-weight: 100 900;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    #root {
+      position: absolute; inset: 0; background: #111111;
+      font-family: "Pretendard", sans-serif; color: #ffffff; overflow: hidden;
+    }
+    .wrap {
+      position: absolute; left: 140px; top: 270px; width: 1640px;
+    }
+    .line {
+      width: 64px; height: 5px; border-radius: 3px; background: #2ca39f;
+      margin-bottom: 30px; transform-origin: left center; opacity: 0;
+    }
+    .msg {
+      font-size: 60px; font-weight: 700; line-height: 1.38;
+      letter-spacing: -0.03em; color: #f7f6f2; word-break: keep-all;
+      opacity: 0;
+    }
+    .msg em { font-style: normal; color: #79d2cf; }
+    .sub-tools {
+      margin-top: 48px; display: flex; gap: 14px; opacity: 0;
+    }
+    .t-chip {
+      padding: 10px 18px; border-radius: 999px; background: #1b1b1a;
+      border: 1px solid #353531; font-size: 20px; font-weight: 600; color: #dedbd3;
+    }
+    .archive {
+      position: absolute; left: 140px; bottom: 96px; right: 140px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      border-top: 1px solid #2b2b28; padding-top: 26px; opacity: 0;
+    }
+    .arch-links { font-size: 24px; font-weight: 600; color: #cfccc4; letter-spacing: -0.01em; }
+    .arch-voice { font-size: 18px; font-weight: 500; color: #8c8980; }
+    .fade-out { position: absolute; inset: 0; background: #000000; opacity: 0; pointer-events: none; }
+  </style>
+
+  <div id="root" data-composition-id="p10-closing" data-width="1920" data-height="1080" data-duration="12">
+    <div class="wrap">
+      <div id="c-line" class="line"></div>
+      <div id="c-msg" class="msg">AI에게 한 번 맡기고 끝낸 것이 아니라,<br /><em>대화하고, 수정하고, 검증하며</em> 완성했습니다.</div>
+      <div id="c-tools" class="sub-tools">
+        <div class="t-chip">Codex</div>
+        <div class="t-chip">Claude Code</div>
+        <div class="t-chip">Antigravity</div>
+        <div class="t-chip">Paseo</div>
+        <div class="t-chip">HyperFrames</div>
+      </div>
+    </div>
+    <div id="c-arch" class="archive">
+      <div class="arch-links">onischool.net/anotherday  ·  CHECKLIST.md  ·  PROMPTS.md  ·  ARCHITECTURE.md</div>
+      <div class="arch-voice">목소리: AI 음성 (Gemini TTS)</div>
+    </div>
+    <div id="c-fade" class="fade-out"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#c-line', { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: 'power2.out' }, 0.2)
+      .fromTo('#c-msg', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0.5)
+      .fromTo('#c-tools', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 4.2)
+      .fromTo('#c-arch', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 5.6)
+      .to('#c-fade', { opacity: 1, duration: 1.1, ease: 'power1.inOut' }, 10.9);
+    window.__timelines['p10-closing'] = tl;
+    tl.seek(0);
+  </script>
+</template>

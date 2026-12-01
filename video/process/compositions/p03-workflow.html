@@ -1,0 +1,320 @@
+<template>
+  <style>
+
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/PretendardVariable.woff2") format("woff2");
+      font-weight: 100 900;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #111111;
+      font-family: "Pretendard", sans-serif;
+      color: #111111;
+      overflow: hidden;
+    }
+    .rec-layer {
+      position: absolute;
+      inset: 0;
+      background: #111111;
+      overflow: hidden;
+      z-index: 20;
+    }
+    .rec-img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      transform-origin: center center;
+    }
+    .rec-pill {
+      position: absolute;
+      left: 72px;
+      top: 52px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(17, 17, 17, 0.9);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 5;
+    }
+    .rec-dot { width: 13px; height: 13px; border-radius: 50%; background: #e03e3e; }
+    .rec-text { font-size: 22px; font-weight: 700; }
+    .rec-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.3); }
+    .rec-meta { font-size: 20px; font-weight: 500; color: #d7d5ce; }
+
+    /* 4대 AI 도구 시각 안내 바 */
+    .tools-dock {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 48px;
+      background: rgba(17, 17, 17, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 20px 26px;
+      z-index: 8;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+    .tools-dock-head {
+      font-size: 18px;
+      font-weight: 700;
+      color: #79d2cf;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+    .tools-grid {
+      display: flex;
+      gap: 16px;
+    }
+    .tool-card {
+      flex: 1;
+      background: #1b1b19;
+      border: 1.5px solid #353531;
+      border-radius: 12px;
+      padding: 14px 18px;
+      opacity: 0;
+    }
+    .tool-card-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+    .tool-card-role {
+      font-size: 18px;
+      font-weight: 500;
+      color: #cfccc4;
+      word-break: keep-all;
+    }
+
+    /* Part 2: 5-Step Loop */
+    .loop-layer {
+      position: absolute;
+      inset: 0;
+      background: #f4f3ef;
+      opacity: 0;
+      z-index: 10;
+    }
+    .loop-kicker {
+      position: absolute;
+      left: 112px;
+      top: 116px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #176a67;
+    }
+    .loop-title {
+      position: absolute;
+      left: 112px;
+      top: 158px;
+      font-size: 46px;
+      font-weight: 700;
+      color: #111111;
+      letter-spacing: -0.03em;
+      word-break: keep-all;
+    }
+    .loop-sub {
+      position: absolute;
+      left: 112px;
+      top: 230px;
+      font-size: 24px;
+      font-weight: 500;
+      color: #55534d;
+    }
+    .loop-cards {
+      position: absolute;
+      left: 112px;
+      top: 336px;
+      width: 1696px;
+      display: flex;
+      gap: 20px;
+    }
+    .loop-card {
+      flex: 1;
+      background: #ffffff;
+      border: 1.5px solid #d7d4ca;
+      border-top: 6px solid #176a67;
+      border-radius: 14px;
+      padding: 28px 24px;
+      height: 310px;
+      box-shadow: 0 8px 22px rgba(17, 17, 17, 0.05);
+      opacity: 0;
+    }
+    .loop-num {
+      display: inline-block;
+      font-size: 19px;
+      font-weight: 700;
+      color: #14635f;
+      background: #e5f3f2;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .loop-name {
+      font-size: 27px;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.35;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+    .loop-desc {
+      font-size: 20px;
+      font-weight: 500;
+      color: #4f4e48;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .pass-banner {
+      position: absolute;
+      left: 112px;
+      bottom: 130px;
+      width: 1696px;
+      background: #ffffff;
+      border: 1.5px solid #176a67;
+      border-radius: 14px;
+      padding: 22px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+    }
+    .pass-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .pass-chip {
+      background: #176a67;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 8px;
+    }
+    .pass-text {
+      font-size: 24px;
+      font-weight: 600;
+      color: #111111;
+    }
+    .pass-right {
+      font-size: 21px;
+      font-weight: 600;
+      color: #176a67;
+    }
+  </style>
+
+  <div id="root" data-composition-id="p03-workflow" data-width="1920" data-height="1080" data-duration="16">
+    <div id="p03-rec" class="rec-layer">
+      <img id="p03-img1" class="rec-img" src="assets/conv/01-request-deploy.png" alt="Codex 작업 화면" />
+      <img id="p03-img2" class="rec-img" src="assets/conv/paseo-conti-v4-review.png" alt="Paseo 멀티 에이전트 협업" style="opacity:0;" />
+      <div class="rec-pill">
+        <span id="p03-dot" class="rec-dot"></span>
+        <span class="rec-text">REC · 실제 작업 화면</span>
+        <span class="rec-sep"></span>
+        <span id="p03-rmeta" class="rec-meta">Codex Desktop &amp; Paseo 멀티 에이전트</span>
+      </div>
+      <div class="tools-dock">
+        <div class="tools-dock-head">활용한 AI 개발·협업 도구 (4종)</div>
+        <div class="tools-grid">
+          <div id="p03-tc1" class="tool-card">
+            <div class="tool-card-name">Codex</div>
+            <div class="tool-card-role">과제 분석 · 작업 기록 · 자동 검증</div>
+          </div>
+          <div id="p03-tc2" class="tool-card">
+            <div class="tool-card-name">Claude Code</div>
+            <div class="tool-card-role">시나리오 분기 · UI 수정 · 영상 콘티</div>
+          </div>
+          <div id="p03-tc3" class="tool-card">
+            <div class="tool-card-name">Antigravity</div>
+            <div class="tool-card-role">실사 이미지 47장 · 영상 · TTS 제작</div>
+          </div>
+          <div id="p03-tc4" class="tool-card">
+            <div class="tool-card-name">Paseo</div>
+            <div class="tool-card-role">멀티 에이전트 분할 통합 작업창</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="p03-loop" class="loop-layer">
+      <div class="loop-kicker">02 작업·검증 원칙</div>
+      <div class="loop-title">모든 수정은 5단계 검증 루프를 거쳤습니다</div>
+      <div class="loop-sub">코드 변경만으로 끝내지 않고, 전후 화면 비교와 라이브 배포 확인까지 한 묶음으로 기록했습니다</div>
+      <div class="loop-cards">
+        <div id="p03-l1" class="loop-card">
+          <div class="loop-num">STEP 01</div>
+          <div class="loop-name">수정 전 캡처</div>
+          <div class="loop-desc">PC·모바일 기준 화면을 먼저 저장해 비교 근거 확보</div>
+        </div>
+        <div id="p03-l2" class="loop-card">
+          <div class="loop-num">STEP 02</div>
+          <div class="loop-name">대화·구현</div>
+          <div class="loop-desc">에이전트와 요구사항을 다듬으며 코드·에셋 수정</div>
+        </div>
+        <div id="p03-l3" class="loop-card">
+          <div class="loop-num">STEP 03</div>
+          <div class="loop-name">자동 검증</div>
+          <div class="loop-desc">validate.cjs · Playwright E2E로 96경로·오류 검사</div>
+        </div>
+        <div id="p03-l4" class="loop-card">
+          <div class="loop-num">STEP 04</div>
+          <div class="loop-name">후 육안 확인</div>
+          <div class="loop-desc">수정 후 PNG를 직접 열어 잘림·정렬·가독성 점검</div>
+        </div>
+        <div id="p03-l5" class="loop-card">
+          <div class="loop-num">STEP 05</div>
+          <div class="loop-name">커밋·배포</div>
+          <div class="loop-desc">실제 사이트 반영 뒤 라이브 화면과 체크리스트 갱신</div>
+        </div>
+      </div>
+      <div id="p03-pass" class="pass-banner" data-hold>
+        <div class="pass-left">
+          <span class="pass-chip">PASS</span>
+          <span class="pass-text">12 unique scenarios · 47 scenes · 94 choices · 96 complete paths</span>
+        </div>
+        <div class="pass-right">onischool.net/anotherday/ 라이브 확인</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    for (let i = 0; i < 16; i++) {
+      tl.to('#p03-dot', { opacity: i % 2 === 0 ? 0.22 : 1, duration: 0.25, ease: 'none' }, i * 0.5);
+      tl.to('#p03-dot', { opacity: i % 2 === 0 ? 1 : 0.22, duration: 0.25, ease: 'none' }, i * 0.5 + 0.25);
+    }
+    tl.fromTo('#p03-img1', { scale: 1.0 }, { scale: 1.02, duration: 3.6, ease: 'none' }, 0)
+      .to('#p03-img2', { opacity: 1, duration: 0.35, ease: 'power1.inOut' }, 3.4)
+      .fromTo('#p03-img2', { scale: 1.0 }, { scale: 1.02, duration: 4.6, ease: 'none' }, 3.4)
+      // 4 AI Tool Cards reveal sequentially
+      .fromTo('#p03-tc1', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.6)
+      .to('#p03-tc1', { borderColor: '#2ca39f', duration: 0.3 }, 0.9)
+      .fromTo('#p03-tc2', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 1.6)
+      .to('#p03-tc2', { borderColor: '#2ca39f', duration: 0.3 }, 1.9)
+      .fromTo('#p03-tc3', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 2.6)
+      .to('#p03-tc3', { borderColor: '#2ca39f', duration: 0.3 }, 2.9)
+      .fromTo('#p03-tc4', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 3.6)
+      .to('#p03-tc4', { borderColor: '#2ca39f', duration: 0.3 }, 3.9)
+      // Part 2: 5-step verification loop at 7.9s
+      .to('#p03-loop', { opacity: 1, duration: 0.35, ease: 'power1.inOut' }, 7.9)
+      .to('#p03-rec', { opacity: 0, duration: 0.35, ease: 'power1.inOut' }, 7.9)
+      .fromTo('#p03-l1', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 8.3)
+      .fromTo('#p03-l2', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 8.85)
+      .fromTo('#p03-l3', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 9.4)
+      .fromTo('#p03-l4', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 9.95)
+      .fromTo('#p03-l5', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 10.5)
+      .fromTo('#p03-pass', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 11.4);
+    window.__timelines['p03-workflow'] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,142 @@
+<template>
+  <style>
+
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/PretendardVariable.woff2") format("woff2");
+      font-weight: 100 900;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #111111;
+      font-family: "Pretendard", sans-serif;
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .accent-line {
+      position: absolute;
+      left: 140px;
+      top: 256px;
+      width: 64px;
+      height: 5px;
+      border-radius: 3px;
+      background: #2ca39f;
+      transform-origin: left center;
+    }
+    .kicker {
+      position: absolute;
+      left: 140px;
+      top: 286px;
+      font-size: 26px;
+      font-weight: 600;
+      color: #79d2cf;
+      letter-spacing: -0.01em;
+    }
+    .headline {
+      position: absolute;
+      left: 140px;
+      top: 348px;
+      width: 1640px;
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      color: #f7f6f2;
+      word-break: keep-all;
+    }
+    .meta-row {
+      position: absolute;
+      left: 140px;
+      top: 590px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      opacity: 0;
+    }
+    .meta-date {
+      font-size: 26px;
+      font-weight: 600;
+      color: #d6d3cb;
+      letter-spacing: -0.01em;
+    }
+    .meta-sep {
+      width: 2px;
+      height: 22px;
+      background: #3d3c38;
+    }
+    .meta-stat {
+      font-size: 24px;
+      font-weight: 500;
+      color: #9e9b93;
+    }
+    .tool-row {
+      position: absolute;
+      left: 140px;
+      top: 672px;
+      display: flex;
+      gap: 16px;
+    }
+    .tool-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      background: #1b1b1a;
+      border: 1.5px solid #32322f;
+      border-radius: 999px;
+      font-size: 22px;
+      font-weight: 600;
+      color: #eceae3;
+      letter-spacing: -0.01em;
+      opacity: 0;
+    }
+    .tool-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2ca39f;
+    }
+    .fade-cover {
+      position: absolute;
+      inset: 0;
+      background: #111111;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="p01-opening" data-width="1920" data-height="1080" data-duration="8.5">
+    <div id="p01-line" class="accent-line"></div>
+    <div id="p01-kicker" class="kicker">다른 곳의 하루 · 만든 과정</div>
+    <div id="p01-head" class="headline" data-hold>수업 웹앱 ‘다른 곳의 하루’를,<br />AI와 대화하며 수정하고 다듬었습니다.</div>
+    <div id="p01-meta" class="meta-row">
+      <div class="meta-date">2026.11.25 – 11.30</div>
+      <div class="meta-sep"></div>
+      <div class="meta-stat">6일간 109커밋 · 앱 개선 38건 · 영상 수정 48건</div>
+    </div>
+    <div class="tool-row">
+      <div id="p01-t1" class="tool-pill"><span class="tool-dot"></span>Codex</div>
+      <div id="p01-t2" class="tool-pill"><span class="tool-dot"></span>Claude Code</div>
+      <div id="p01-t3" class="tool-pill"><span class="tool-dot"></span>Antigravity</div>
+      <div id="p01-t4" class="tool-pill"><span class="tool-dot"></span>Paseo</div>
+    </div>
+    <div id="p01-cover" class="fade-cover"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#p01-line', { scaleX: 0.35 }, { scaleX: 1, duration: 0.6, ease: 'power2.out' }, 0)
+      .fromTo('#p01-head', { y: 8 }, { y: 0, duration: 0.6, ease: 'power2.out' }, 0)
+      .fromTo('#p01-meta', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 1.6)
+      .fromTo('#p01-t1', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 2.6)
+      .fromTo('#p01-t2', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 3.0)
+      .fromTo('#p01-t3', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 3.4)
+      .fromTo('#p01-t4', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 3.8)
+      .to('#p01-cover', { opacity: 1, duration: 0.45, ease: 'power1.inOut' }, 8.05);
+    window.__timelines['p01-opening'] = tl;
+    tl.seek(0);
+  </script>
+</template>

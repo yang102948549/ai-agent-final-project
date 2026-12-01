@@ -81,6 +81,7 @@ video/
 | 2026-11-28 | [trailer-v4-narration-script](../PROMPTS.md#2026-11-28-trailer-v4-narration-script) | `trailer-v4-kofi.mp4`(69.5초) 실제 화면 동작 시각에 맞춘 시간대별 나레이션 대본(14개 클립, 41.3초 발화) 설계 |
 | 2026-11-30 | [trailer-v4-tts-voice](../PROMPTS.md#2026-11-30-trailer-v4-tts-voice) | Gemini TTS(`gemini-3.8-flash-tts`, 남성 목소리 `Charon`, 공익 캠페인 광고 톤)로 나레이션 음원 14개 클립(`assets/voice/s01~s10.wav`) 생성 및 실측 검수 |
 | 2026-12-01 | [process-conti-v2-tts](../PROMPTS.md#2026-12-01-process-conti-v2-tts) | 완료된 6일·109커밋 기록 반영, 트레일러와 동일한 Gemini TTS(`Charon`) 18클립·BGM 양식, 4대 AI 도구 시각 안내, 숫자 카운트업으로 과정 소개 영상 콘티 v2(2분 45초) 재구성 |
+| 2026-12-01 | [process-v1-tts](../PROMPTS.md#2026-12-01-process-v1-tts) | 과정 소개 영상 본편 v1 제작: Gemini TTS(`Charon`) 18클립 생성·전수 청취 검수, 10개 씬(`170.0초 · 2분 50초`) 구현, 고화질 `process.mp4`(111.0 MB, `-14.3 LUFS`) 렌더·검수 |
 
 ### 기록과 자료가 놓이는 곳
 

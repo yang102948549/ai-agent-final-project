@@ -11,9 +11,37 @@
     </style>
   </head>
   <body>
-    <!-- 「다른 곳의 하루」 작업 영상 전체 흐름 프로토타입 v2 (15초 · delivery 고화질) -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1920" data-height="1080">
-      <div id="proto-v2" data-composition-id="proto-v2" data-composition-src="compositions/proto-v2-flow.html" data-start="0" data-duration="15" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <!-- 「다른 곳의 하루」 만든 과정 소개 영상(작업영상) · video/PROCESS-PLAN.md v2 · 170초(2분 50초 · 5,100f @ 30fps) -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="170" data-width="1920" data-height="1080">
+      <hf-audio-group id="voiceover" data-volume="1" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;highpass&quot;,&quot;id&quot;:&quot;hp1&quot;,&quot;label&quot;:&quot;Remove rumble&quot;,&quot;params&quot;:{&quot;frequency&quot;:80}},{&quot;type&quot;:&quot;limiter&quot;,&quot;id&quot;:&quot;lim1&quot;,&quot;label&quot;:&quot;True peak guard&quot;,&quot;params&quot;:{&quot;limit&quot;:-1}}]}"></hf-audio-group>
+      <div id="p01-opening" data-composition-id="p01-opening" data-composition-src="compositions/p01-opening.html" data-start="0" data-duration="8.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="p02-baseline" data-composition-id="p02-baseline" data-composition-src="compositions/p02-baseline.html" data-start="8.5" data-duration="17.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="p03-workflow" data-composition-id="p03-workflow" data-composition-src="compositions/p03-workflow.html" data-start="26" data-duration="16" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="p04-round1-branch" data-composition-id="p04-round1-branch" data-composition-src="compositions/p04-round1-branch.html" data-start="42" data-duration="20" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="p05-round2-visual" data-composition-id="p05-round2-visual" data-composition-src="compositions/p05-round2-visual.html" data-start="62" data-duration="20" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="p06-round3-writing" data-composition-id="p06-round3-writing" data-composition-src="compositions/p06-round3-writing.html" data-start="82" data-duration="19" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="p07-round4-db-mobile" data-composition-id="p07-round4-db-mobile" data-composition-src="compositions/p07-round4-db-mobile.html" data-start="101" data-duration="20.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="p08-round5-trailer" data-composition-id="p08-round5-trailer" data-composition-src="compositions/p08-round5-trailer.html" data-start="121.5" data-duration="18.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="p09-metrics" data-composition-id="p09-metrics" data-composition-src="compositions/p09-metrics.html" data-start="140" data-duration="18" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="p10-closing" data-composition-id="p10-closing" data-composition-src="compositions/p10-closing.html" data-start="158" data-duration="12" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="voice-p01" class="clip" src="assets/voice/p01.wav" data-start="0.4" data-duration="6.9" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p02a" class="clip" src="assets/voice/p02a.wav" data-start="8.9" data-duration="7.08" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p02b" class="clip" src="assets/voice/p02b.wav" data-start="16.9" data-duration="7.86" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p03a" class="clip" src="assets/voice/p03a.wav" data-start="26.4" data-duration="6.5" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p03b" class="clip" src="assets/voice/p03b.wav" data-start="34.3" data-duration="6.48" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p04a" class="clip" src="assets/voice/p04a.wav" data-start="42.5" data-duration="7.09" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p04b" class="clip" src="assets/voice/p04b.wav" data-start="51.6" data-duration="7.62" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p05a" class="clip" src="assets/voice/p05a.wav" data-start="62.5" data-duration="8.07" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p05b" class="clip" src="assets/voice/p05b.wav" data-start="72.2" data-duration="6.88" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p06a" class="clip" src="assets/voice/p06a.wav" data-start="82.5" data-duration="6.62" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p06b" class="clip" src="assets/voice/p06b.wav" data-start="91.2" data-duration="7.1" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p07a" class="clip" src="assets/voice/p07a.wav" data-start="101.5" data-duration="7.14" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p07b" class="clip" src="assets/voice/p07b.wav" data-start="110.4" data-duration="8.6" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p08a" class="clip" src="assets/voice/p08a.wav" data-start="122" data-duration="7.46" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p08b" class="clip" src="assets/voice/p08b.wav" data-start="131.3" data-duration="5.22" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p09a" class="clip" src="assets/voice/p09a.wav" data-start="140.5" data-duration="8.05" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p09b" class="clip" src="assets/voice/p09b.wav" data-start="149.8" data-duration="6.52" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
+      <audio id="voice-p10" class="clip" src="assets/voice/p10.wav" data-start="158.6" data-duration="9.22" data-track-index="1" data-track-kind="audio" data-audio-group="voiceover" data-volume="1"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });

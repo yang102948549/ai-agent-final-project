@@ -1599,3 +1599,21 @@
 - 변경 파일 — `README.md`, `PROMPTS.md`, `conversations/README.md`, 공개 PNG 9장. 동시에 진행되는 `video/process/`와 `paseo.json`은 이번 커밋에서 제외한다.
 - 원격 검증 — `c864016` 커밋을 `origin/main`에 푸시 완료. 비로그인 Chrome으로 공개 GitHub README를 열어 제목과 이미지 9/9 원본 로딩(모두 naturalWidth > 0)을 확인했다. 최초 GitHub 검사 중 DOM 재구성으로 요소가 분리되어 재시도했고 networkidle 이후 통과했다. `local-assets/screenshots/2026-12-01-readme-tour/github-readme-desktop.png`(1440×1000), `github-readme-mobile.png`(390×844)를 각각 직접 열어 README 제목·소개·이미지 렌더링을 확인했다.
 - 남은 항목 — 이번 README 작업 없음. AI 연결 상태는 이번 문서 작업의 검증 범위 밖이다.
+
+
+## 2026-12-01-process-v1-tts
+
+- 실제 요청 — “작업 영상 제작하자.”
+- 변경 이유와 한 일 — [video/PROCESS-PLAN.md](video/PROCESS-PLAN.md) 콘티 v2에 따라 `video/process/`에 과정 소개 영상 본편 v1을 구현하고, **TTS 선(先)생성·실측 후 타임라인 조립** 원칙대로 `local-assets/video/process.mp4`를 렌더링했다.
+  - **18개 Gemini TTS(`Charon`) 선(先)생성 및 전수 청취 검수 (`video/process/audio_request.json`, `audio_meta.json`, `assets/voice/p01~p10.wav`)**: `gemini-3.8-flash-tts` + `Charon`으로 18개 WAV(총 `130.41초`)를 생성했다(1차 12개 후 Tier 1 10 RPM 제한을 기다려 나머지 6개 생성). 18개 전체를 직접 청취 검수해 `p04b.wav`에서 “고민”이 “기민”으로 들린 1건을 즉시 재생성해 정상 발음 확인 완료.
+  - **에셋·비교 클립 준비 (`video/process/tools/prepare-assets.mjs`)**: 검증된 고해상도 PNG 25건(폰트·실제 Codex/Paseo 캡처·전후 배포 화면)을 복사하고, `trailer-v1`, `07-ghana-silent`, `04-tuvalu`, `trailer-v2`, `trailer-v4-kofi` 5개 비교 영상 클립을 `30fps` 무음 H.264 CRF 12로 가공.
+  - **10개 씬 + 18개 TTS 조립 (`video/process/tools/build-scenes.mjs`, `index.html`, `compositions/p01~p10.html`)**: 18개 음성을 모두 **`1.0x` 원음 그대로** 겹침 없이 배치해 총 **`170.0초`(2분 50초, 5,100f @ 30fps)**로 확정했다(구 프로토타입 `proto-v2-flow.html` 정리). `<hf-audio-group id="voiceover">`에 highpass 80Hz + limiter -1dB 적용. `P01`·`P03`에 `Codex · Claude Code · Antigravity · Paseo` 4대 도구 시각 안내, `P09`에 순수 시간 함수 숫자 카운트업(`6일 · 109커밋 · 앱 38건 · 영상 48건 · 96경로 · 47장면 · -44.6%`)을 구현.
+  - **검수 기반 보정**: `hyperframes check` 결과에 따라 `P01` 첫 프레임 제목 즉시 노출·`data-hold`·`P09` 순수 시간 함수화를 반영하고, 20장 스냅숏 육안 검수에서 발견한 `P06` 2턴 `AFTER` 배지-기사 첫 줄 겹침을 우측 하단 여백(`bottom: 16px`)으로 이동.
+  - **고화질 렌더링**: `--fps 30 --quality delivery --video-bitrate 16M --max-bitrate 24M --video-frame-format png --resolution 1080p`로 `local-assets/video/process.mp4` 생성.
+- 검증
+  - `hyperframes check --json`: `lint` · `runtime` · `layout` · `contrast` · `craft` · `audio` 전 항목 **오류 0건** 통과.
+  - `ffprobe` 실측: `1920×1080`, `30fps`, `h264`, `yuv420p`, **`170.00s` (2분 50.0초)**, **`111.0 MB`** (`116,422,827 B`), 전체 비트레이트 **`5.48 Mbps`** (비디오 `5.32 Mbps`, AAC `48kHz` `2ch` `149 kbps`).
+  - 음량(EBU R128 `loudnorm` 측정): **`-14.3 LUFS`** · True Peak **`-1.0 dBTP`** · LRA **`6.2 LU`** (목표 `-16~-14 LUFS`, `≤ -1 dBTP` 통과).
+  - 육안·청취 검수: 18개 WAV 전수 청취 통과, 스냅숏 20장(접촉 시트 3장 + 핵심 원본) 및 최종 MP4 추출 100% 해상도 프레임 5장(`30.5s`, `96s`, `136s`, `154s`, `169.9s`) 직접 열어 4대 도구 바·`P06` 배지 비겹침·`P09` 숫자 카운트업 최종값·마지막 암전 페이드아웃 확인 완료. 앱 소스 변경이 없는 영상 제작 작업이므로 앱 화면 전후 촬영 비대상, 대화 캡처는 격리 세션으로 대기 유지.
+- 남은 항목 — HeyGen 무료 로그인(`! npx hyperframes auth login`) 후 트레일러·과정 소개 영상 두 편에 HeyGen 카탈로그 BGM 덕킹 믹스 추가(선택: 현재 TTS 단독으로도 완결 재생 가능).
+- 변경 파일 — `video/process/index.html`, `video/process/audio_request.json`, `video/process/audio_meta.json`, `video/process/assets/voice/p01~p10.wav` (18개), `video/process/tools/prepare-assets.mjs`, `video/process/tools/build-scenes.mjs`, `video/process/compositions/p01~p10.html` (10개, 구 `proto-v2-flow.html` 삭제), `video/process/REVIEW.md`, `video/CHECKLIST.md`, `video/README.md`, `PROMPTS.md` (완성 MP4는 Git 제외 `local-assets/video/process.mp4`).

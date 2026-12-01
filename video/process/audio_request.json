@@ -1,0 +1,102 @@
+{
+  "provider": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "lang": "ko",
+  "style": "Warm, calm, clear and steady Korean male documentary narrator voice matching a refined educational project presentation. Natural, crisp, measured delivery without excessive slowness, brief natural pauses at commas, sincere and authoritative.",
+  "lines": [
+    {
+      "id": "p01",
+      "text": "수업 웹앱 ‘다른 곳의 하루’를, AI와 대화하며 수정해 온 6일간의 기록입니다.",
+      "style": "Warm, calm, resonant Korean male documentary narrator. Begin cleanly, brief pause after ‘다른 곳의 하루’를,, steady and inviting opening cadence."
+    },
+    {
+      "id": "p02a",
+      "text": "코드를 고치기 전에, 과제 기준을 정리하고 기록과 검증 규칙부터 세웠습니다.",
+      "style": "Calm, clear, structured Korean male presenter narrator. Crisp articulation, natural pause at the comma."
+    },
+    {
+      "id": "p02b",
+      "text": "원본 앱을 점검해 보니, 아침에 다른 선택을 해도 낮과 저녁 장면은 똑같았습니다.",
+      "style": "Calm, analytical Korean male documentary narrator. Gentle emphasis on ‘똑같았습니다’ to highlight the baseline problem."
+    },
+    {
+      "id": "p03a",
+      "text": "여러 AI 에이전트를 작업 창에 나란히 띄워, 설계와 구현, 검수를 나눠 진행했습니다.",
+      "style": "Clear, confident, steady Korean male documentary narrator. Crisp pacing across ‘설계와 구현, 검수를’."
+    },
+    {
+      "id": "p03b",
+      "text": "매 작업마다 전후 화면을 비교하고, 자동 검사와 실제 배포까지 확인했습니다.",
+      "style": "Trustworthy, clear Korean male narrator. Steady cadence conveying disciplined verification."
+    },
+    {
+      "id": "p04a",
+      "text": "먼저, 학생의 선택이 하루를 실제로 바꾸도록 낮과 저녁을 여러 갈래로 나눴습니다.",
+      "style": "Calm, clear Korean male documentary narrator. Crisp, natural pacing with brief pause after ‘먼저,’."
+    },
+    {
+      "id": "p04b",
+      "text": "반복되던 마지막 발표 장면도 덜어 내고, 가족과 이웃 사이의 고민으로 다시 썼습니다.",
+      "style": "Warm, thoughtful Korean male narrator. Clear and natural delivery."
+    },
+    {
+      "id": "p05a",
+      "text": "기존 삽화는 인물 개성과 시간대 변화를 살린 실사 이미지 47장으로 전면 바꿨습니다.",
+      "style": "Clear, steady Korean male documentary narrator. Pronounce ‘47장’ naturally as ‘마흔일곱 장’ or ‘사십칠 장’ smoothly, crisp pacing."
+    },
+    {
+      "id": "p05b",
+      "text": "첫 화면 사진 앨범과 인물 배율을 맞추고, 이미지 용량도 절반 가까이 줄였습니다.",
+      "style": "Calm, informative Korean male narrator. Natural pause at the comma, clean resolution."
+    },
+    {
+      "id": "p06a",
+      "text": "시작할 때 이름을 묻던 창은 없애고, 조사 전에 글 종류부터 고르게 순서를 바꿨습니다.",
+      "style": "Clear, concise Korean male narrator. Steady, crisp explanatory pace."
+    },
+    {
+      "id": "p06b",
+      "text": "누르면 채워지던 문장 버튼은 조언으로 바꾸고, 피드백을 보며 바로 수정하게 했습니다.",
+      "style": "Calm, empathetic educational documentary narrator. Clear and steady delivery."
+    },
+    {
+      "id": "p07a",
+      "text": "학급 갤러리에 공감 하트를 넣고, 기기마다 하나씩 서버 데이터베이스에 저장되게 했습니다.",
+      "style": "Clear, confident Korean male narrator. Crisp pronunciation of ‘서버 데이터베이스’, steady pace."
+    },
+    {
+      "id": "p07b",
+      "text": "글보다 튀던 하트는 작게 줄이고, 모바일에서 벌어지던 긴 대화 버튼도 왼쪽으로 맞췄습니다.",
+      "style": "Calm, detail-oriented Korean male narrator. Measured and clean pacing."
+    },
+    {
+      "id": "p08a",
+      "text": "소개 영상도 초안에서 멈추지 않고, 또래 학생 코피의 하루와 인물 영상으로 다시 짰습니다.",
+      "style": "Warm, engaging Korean male documentary narrator. Clear pronunciation of ‘코피’, steady flow."
+    },
+    {
+      "id": "p08b",
+      "text": "흐리던 앱 화면은 선명하게 다시 찍고, AI 나레이션까지 더해 완성했습니다.",
+      "style": "Clear, steady Korean male narrator. Pronounce ‘AI’ naturally as ‘에이아이’, confident cadence."
+    },
+    {
+      "id": "p09a",
+      "text": "6일 동안 109번의 커밋으로, 앱 개선 38건과 영상 수정 48건을 기록했습니다.",
+      "style": "Clear, authoritative Korean male documentary narrator. Crisp, distinct delivery of each number with natural rhythm."
+    },
+    {
+      "id": "p09b",
+      "text": "AI 대화와 갤러리 데이터베이스까지, 실제 배포 사이트에서 작동하는 것을 확인했습니다.",
+      "style": "Trustworthy, calm Korean male narrator. Clear emphasis on live verification."
+    },
+    {
+      "id": "p10",
+      "text": "AI에게 한 번 맡기고 끝낸 것이 아니라, 대화하고, 수정하고, 검증하며 완성했습니다.",
+      "style": "Deep, warm, resonant Korean male documentary narrator. Slight pauses after ‘대화하고,’, ‘수정하고,’, landing with quiet conviction and finality."
+    }
+  ],
+  "bgm": {
+    "mode": "none"
+  }
+}

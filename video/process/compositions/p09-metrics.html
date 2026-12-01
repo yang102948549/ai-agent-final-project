@@ -1,0 +1,223 @@
+<template>
+  <style>
+
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/PretendardVariable.woff2") format("woff2");
+      font-weight: 100 900;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    #root {
+      position: absolute; inset: 0; background: #f4f3ef;
+      font-family: "Pretendard", sans-serif; color: #111111; overflow: hidden;
+    }
+    .head {
+      position: absolute; left: 108px; top: 68px; width: 1704px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .kicker { font-size: 22px; font-weight: 700; color: #176a67; margin-bottom: 10px; }
+    .title { font-size: 46px; font-weight: 700; color: #111111; letter-spacing: -0.03em; word-break: keep-all; }
+    .period-pill {
+      font-size: 21px; font-weight: 600; color: #14635f; background: #e5f3f2;
+      padding: 10px 20px; border-radius: 999px;
+    }
+
+    .cards-grid {
+      position: absolute; left: 108px; top: 214px; width: 1704px;
+      display: flex; gap: 24px;
+    }
+    .m-card {
+      flex: 1; background: #ffffff; border: 1.5px solid #d7d4ca;
+      border-top: 6px solid #176a67; border-radius: 16px;
+      padding: 32px 28px; height: 368px;
+      box-shadow: 0 10px 28px rgba(17, 17, 17, 0.05);
+      display: flex; flex-direction: column; justify-content: space-between;
+      opacity: 0;
+    }
+    .m-label { font-size: 21px; font-weight: 700; color: #525049; }
+    .m-big {
+      font-size: 64px; font-weight: 800; color: #111111;
+      letter-spacing: -0.03em; line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .m-big span { font-size: 32px; font-weight: 700; color: #176a67; margin-left: 4px; }
+    .m-sub {
+      font-size: 24px; font-weight: 700; color: #176a67;
+      font-variant-numeric: tabular-nums; margin-top: 10px;
+    }
+    .m-note {
+      font-size: 19px; font-weight: 500; color: #5c5a53; line-height: 1.45;
+      border-top: 1px solid #ece9e1; padding-top: 16px; word-break: keep-all;
+    }
+
+    /* Live Architecture Strip */
+    .arch-box {
+      position: absolute; left: 108px; top: 632px; width: 1704px; height: 344px;
+      background: #ffffff; border: 1.5px solid #d7d4ca; border-radius: 16px;
+      padding: 32px 36px; box-shadow: 0 10px 28px rgba(17, 17, 17, 0.05);
+      opacity: 0;
+    }
+    .arch-top {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;
+    }
+    .arch-title { font-size: 26px; font-weight: 700; color: #111111; letter-spacing: -0.02em; }
+    .arch-pass {
+      background: #176a67; color: #ffffff; font-size: 19px; font-weight: 700;
+      padding: 8px 20px; border-radius: 999px; opacity: 0;
+    }
+    .arch-flow {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .arch-node {
+      flex: 1; background: #faf9f5; border: 1.5px solid #dcd9cf;
+      border-radius: 14px; padding: 22px 20px; height: 158px;
+      display: flex; flex-direction: column; justify-content: center;
+      opacity: 0;
+    }
+    .arch-node-k { font-size: 16px; font-weight: 700; color: #176a67; margin-bottom: 8px; }
+    .arch-node-t { font-size: 22px; font-weight: 700; color: #111111; line-height: 1.3; margin-bottom: 6px; }
+    .arch-node-d { font-size: 17px; font-weight: 500; color: #5b5952; }
+    .arch-arrow { font-size: 28px; font-weight: 700; color: #176a67; flex-shrink: 0; opacity: 0; }
+    .arch-foot {
+      margin-top: 22px; font-size: 20px; font-weight: 600; color: #47453f;
+      text-align: right;
+    }
+  </style>
+
+  <div id="root" data-composition-id="p09-metrics" data-width="1920" data-height="1080" data-duration="18">
+    <div class="head">
+      <div>
+        <div class="kicker">08 성과와 라이브 아키텍처</div>
+        <div class="title">숫자와 실제 배포 검증으로 확인한 변화</div>
+      </div>
+      <div class="period-pill">2026.11.25 – 11.30 · 서로 다른 6일 커밋</div>
+    </div>
+
+    <div class="cards-grid">
+      <div id="mc1" class="m-card">
+        <div class="m-label">개발 기간 · 커밋</div>
+        <div>
+          <div class="m-big"><span id="num-commits" style="font-size:64px;color:#111111;margin:0;">0</span><span>커밋</span></div>
+          <div class="m-sub">서로 다른 <span id="num-days">0</span>일 연속 기록</div>
+        </div>
+        <div class="m-note">과제 통과 기준(5일 이상) 충족 · 이력 보존</div>
+      </div>
+
+      <div id="mc2" class="m-card">
+        <div class="m-label">체크리스트 수정 기록</div>
+        <div>
+          <div class="m-big">앱 <span id="num-app" style="font-size:64px;color:#111111;margin:0;">0</span><span>건</span></div>
+          <div class="m-sub">영상 수정 <span id="num-vid">0</span>건 누적</div>
+        </div>
+        <div class="m-note">CHECKLIST.md(디자인 31건) + video/CHECKLIST.md</div>
+      </div>
+
+      <div id="mc3" class="m-card">
+        <div class="m-label">시나리오 · 분기 경로</div>
+        <div>
+          <div class="m-big"><span id="num-paths" style="font-size:64px;color:#111111;margin:0;">0</span><span>경로</span></div>
+          <div class="m-sub">36 → <span id="num-scenes">36</span>장면 · 94선택지</div>
+        </div>
+        <div class="m-note">validate.cjs 전수 통과 · 8명 분기 재설계</div>
+      </div>
+
+      <div id="mc4" class="m-card">
+        <div class="m-label">실사 이미지 · 경량화</div>
+        <div>
+          <div class="m-big">-<span id="num-opt" style="font-size:64px;color:#111111;margin:0;">0.0</span><span>%</span></div>
+          <div class="m-sub">35mm 실사 <span id="num-art">0</span>장 동기화</div>
+        </div>
+        <div class="m-note">WebP 59장 4.78MB → 2.65MB · 순차 큐 로딩</div>
+      </div>
+    </div>
+
+    <div id="arch-box" class="arch-box" data-hold>
+      <div class="arch-top">
+        <div class="arch-title">실제 배포 운영 아키텍처 (onischool.net/anotherday/)</div>
+        <div id="arch-pass" class="arch-pass">✓ 라이브 AI · DB 작동 검증 PASS</div>
+      </div>
+      <div class="arch-flow">
+        <div id="an1" class="arch-node">
+          <div class="arch-node-k">FRONTEND</div>
+          <div class="arch-node-t">Vanilla SPA</div>
+          <div class="arch-node-d">모바일·PC 반응형 · WebP 59장</div>
+        </div>
+        <div id="aa1" class="arch-arrow">→</div>
+        <div id="an2" class="arch-node">
+          <div class="arch-node-k">HOSTING · API</div>
+          <div class="arch-node-t">Cloudflare Pages</div>
+          <div class="arch-node-d">정적 호스팅 · /api/chat · /api/gallery</div>
+        </div>
+        <div id="aa2" class="arch-arrow">→</div>
+        <div id="an3" class="arch-node">
+          <div class="arch-node-k">RELAY · DB</div>
+          <div class="arch-node-t">Worker + SQLite</div>
+          <div class="arch-node-d">enam 중계 · Durable Object 하트 DB</div>
+        </div>
+        <div id="aa3" class="arch-arrow">→</div>
+        <div id="an4" class="arch-node">
+          <div class="arch-node-k">GENERATIVE AI</div>
+          <div class="arch-node-t">Gemini API</div>
+          <div class="arch-node-d">장면 대화 · 조사 도우미 · 피드백</div>
+        </div>
+      </div>
+      <div class="arch-foot">원본 5f5f7b9에서 최종 배포판까지, 모든 개선은 실제 사이트에서 확인했습니다</div>
+    </div>
+  </div>
+
+  <script>
+    const elCommits = document.getElementById('num-commits');
+    const elDays = document.getElementById('num-days');
+    const elApp = document.getElementById('num-app');
+    const elVid = document.getElementById('num-vid');
+    const elPaths = document.getElementById('num-paths');
+    const elScenes = document.getElementById('num-scenes');
+    const elOpt = document.getElementById('num-opt');
+    const elArt = document.getElementById('num-art');
+
+    function easeOut(t, start, dur) {
+      const p = Math.min(1, Math.max(0, (t - start) / dur));
+      return 1 - Math.pow(1 - p, 3);
+    }
+
+    function renderNumbers() {
+      const t = tl.time();
+      const k1 = easeOut(t, 0.5, 1.7);
+      const k2 = easeOut(t, 2.3, 1.8);
+      const k3 = easeOut(t, 4.2, 1.5);
+      const k4 = easeOut(t, 5.8, 1.5);
+      elCommits.textContent = Math.round(109 * k1);
+      elDays.textContent = Math.round(6 * k1);
+      elApp.textContent = Math.round(38 * k2);
+      elVid.textContent = Math.round(48 * k2);
+      elPaths.textContent = Math.round(96 * k3);
+      elScenes.textContent = Math.round(36 + 11 * k3);
+      elOpt.textContent = (44.6 * k4).toFixed(1);
+      elArt.textContent = Math.round(47 * k4);
+    }
+
+    const tl = gsap.timeline({ paused: true, onUpdate: renderNumbers });
+    // Synchronized with p09a (0.5..8.55s): 6 days, 109 commits, 38 app, 48 video, 96 paths, -44.6%
+    tl.fromTo('#mc1', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.3)
+      .fromTo('#mc2', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 2.1)
+      .fromTo('#mc3', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 4.0)
+      .fromTo('#mc4', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 5.6)
+      // Synchronized with p09b (9.8..16.32s): Architecture strip lights up
+      .fromTo('#arch-box', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 9.2)
+      .fromTo('#an1', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 9.7)
+      .to('#aa1', { opacity: 1, duration: 0.2 }, 10.1)
+      .fromTo('#an2', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 10.3)
+      .to('#aa2', { opacity: 1, duration: 0.2 }, 10.7)
+      .fromTo('#an3', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 10.9)
+      .to('#an3', { borderColor: '#176a67', duration: 0.3 }, 11.4)
+      .to('#aa3', { opacity: 1, duration: 0.2 }, 11.5)
+      .fromTo('#an4', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 11.7)
+      .to('#an4', { borderColor: '#176a67', duration: 0.3 }, 12.2)
+      .fromTo('#arch-pass', { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 13.0)
+      .to('#arch-pass', { opacity: 1, duration: 0.1 }, 17.9);
+    window.__timelines['p09-metrics'] = tl;
+    tl.seek(0);
+    renderNumbers();
+  </script>
+</template>
