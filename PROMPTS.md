@@ -1560,3 +1560,24 @@
   - 앱 소스 변경이 없는 음원 생성 작업이므로 앱 화면 전후 촬영은 비대상이며, 대화 캡처는 격리 환경이어서 대기 상태를 유지한다.
 - 남은 항목 — 배경음악(HeyGen 음악 목록 또는 무료 음원) 준비 후 14개 음성 클립과 함께 `video/trailer/index.html`에 배치해 오디오 통합 트레일러 MP4 렌더링.
 - 변경 파일 — `video/trailer/audio_request.json`, `video/trailer/audio_meta.json`, `video/trailer/assets/voice/s01-open.wav` ~ `s10-title.wav` (14개), `video/trailer/.media/manifest.jsonl`, `video/trailer/.media/index.md`, `video/TRAILER-PLAN-KOFI.md`, `video/README.md`, `PROMPTS.md`.
+
+
+## 2026-12-01-process-conti-v2-tts
+
+- 실제 요청
+  - “작업영상을 md대로 만들되 나레이션 tts를 넣을 수 있도록 장면간 배치를 잘 구성해줘. 콘티를 나레이션에 맞춰서 재구성해보자. 이 앱의 작업은 끝났기 때문에 작업기록들을 다시 참고해서 작업영상을 어떻게 만들지 구상해보자. 검토해줘”
+  - “나레이션은 트레일러와 통일. bgm도 트레일러와 동일한 양식으로 tts 대본을 먼저 검토해보자. 어색한 비문이 있다거나 용어가 안맞는다거나 검토하게”
+  - “깎았다는 표현은 안 어울려, 수정했다는 표현을 활용해야지”
+  - “커밋 푸시해줘. 그리고 어떤 도구를 활용했는지 안내가 있으면 좋으니까 코덱스, 클로드코드, 안티그래비티, 파세오를 활용해서 만든 걸 영상 내에서 나타낼 수 있게 하자. 나레이션은 여러 ai에이전트라고 하고. 그리고 6일 동안 109번틔 커밋과 수정횟수 등은 숫자를 통해 시각적으로 제시할 수 있는 애니메이션이 효과적이야”
+- 변경 이유와 한 일 — 완료된 전체 앱·트레일러 작업 기록(2026-11-25~11-30, 서로 다른 6일 · 109커밋 · 앱 `CHECKLIST.md` 38건 · 영상 `video/CHECKLIST.md` 48건)을 반영해 [video/PROCESS-PLAN.md](video/PROCESS-PLAN.md)를 **TTS 나레이션 중심 콘티 v2(총 2분 45초 · 165초 · 10개 씬 · 18개 TTS 클립)**로 전면 재구성했다.
+  - **오디오 양식 통일 및 박자 재설계**: 트레일러([TRAILER-PLAN-KOFI.md](video/TRAILER-PLAN-KOFI.md) 5절)와 동일한 Gemini TTS(`gemini-3.8-flash-tts`, `Charon`) 18클립과 HeyGen BGM 덕킹(−12/−17 dB, −16~−14 LUFS) 양식을 채택했다. 5대 라운드 길이를 18초→20초로 늘려 턴당 1클립 발화 후 2.5~3.5초 눈 감상 숨 구간을 확보했고, 트레일러 TTS 실측 교훈에 따라 **TTS 선(先)생성·실측 후 씬 길이 확정** 순서를 명문화했다.
+  - **문구·대본 검토 반영**: 오프닝·클로징·2턴 라벨과 대본 전체에서 ‘깎다/깎음’ 표현을 제거하고 ‘수정하다·다듬다·완성하다’로 통일했으며, 18개 대본에서 TTS 오발음 위험 영문 약어를 우리말로 풀고 중복 숫자(`48`)를 정리했다.
+  - **4대 AI 도구 시각 안내 및 숫자 카운트업 명세**: 나레이션(`p03a`)은 “여러 AI 에이전트”로 두되, `P01` 오프닝 띠·`P03` 하단 4대 도구 역할 바(`Codex` · `Claude Code` · `Antigravity` · `Paseo`)·`P04~P08` 헤더 배지로 도구 활용을 시각화했다. `P09`에는 `6일` · `109커밋` · `앱 38건` · `영상 48건` · `47장면/96경로` · `-44.6%`의 GSAP 결정론 숫자 카운트업(`tabular-nums`) 연출 규격을 추가했다.
+  - **완료 작업 및 실존 에셋 반영**: 11/28 라마·아시프 배율 통일(`P05`)과 트레일러 `v1 → v4 · TTS`(`P08`)를 포함하고, 존재하지 않던 `06-codex-monitor.png`를 실제 존재하는 `10-assignment.png`·`12-recording-rules.png`·`01-request-deploy.png`·`paseo-conti-v4-review.png`로 교체했다.
+  - [video/CHECKLIST.md](video/CHECKLIST.md) 과정 소개 영상 표(1~4번)와 [video/README.md](video/README.md) 작업 목차에 기록했다.
+- 검증
+  - 문서 전용 변경이므로 앱 화면 전후 촬영은 비대상이다.
+  - [video/PROCESS-PLAN.md](video/PROCESS-PLAN.md)에 기재된 에셋 경로 30건 전량 로컬 디스크 실존 확인(`Test-Path` 30/30 OK), 10개 씬 타임라인 합산(`8+15+16+20×5+16+10 = 165초 / 4,950f`) 및 18개 TTS 클립 ID 대조, `git diff --check` 통과 확인.
+  - 대화 캡처는 격리 세션이어서 대기 상태를 유지하며 위 실제 요청 발췌로 기록한다.
+- 남은 항목 — `video/process/audio_request.json` 작성 및 Gemini TTS(`Charon`) 18클립 선(先)생성·실측 검수, `P01~P10` 전체 구현 및 HeyGen BGM 믹스 후 `local-assets/video/process.mp4` 고화질 렌더링.
+- 변경 파일 — `video/PROCESS-PLAN.md`, `video/CHECKLIST.md`, `video/README.md`, `PROMPTS.md`.
