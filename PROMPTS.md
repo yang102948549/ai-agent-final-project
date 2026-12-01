@@ -1597,4 +1597,5 @@
 - 대화 증거 — 2026-12-01 21:41 KST, `local-assets/conversations/2026-12-01-readme-tour/full-screen.png`(전체 모니터 원본, 4,124,044 bytes) 및 `paseo-monitor.png`(Paseo 모니터만 1920×1080, 238,001 bytes). 직접 열어 오른쪽 README 촬영 결정과 왼쪽 별도 영상 작업을 확인했다. 개인 로컬 경로와 작업 목록이 보여 공개 선별본은 만들지 않았다.
 - 실패·복구 — 최초 샌드박스 문서 읽기 거부 후 사용자가 권한 설정 변경. node_repl의 기본 Chrome·Playwright 브라우저 경로 부재, 이어 명시적 Chrome 실행 시 `ERR_NETWORK_ACCESS_DENIED`; 일반 셸의 설치된 Chrome 실행으로 배포 HTTP 200 및 캡처 성공. README 끝 빈 줄 검사 경고는 제거했다.
 - 변경 파일 — `README.md`, `PROMPTS.md`, `conversations/README.md`, 공개 PNG 9장. 동시에 진행되는 `video/process/`와 `paseo.json`은 이번 커밋에서 제외한다.
-- 남은 항목 — 커밋·푸시 후 공개 GitHub README 이미지 로딩 확인. AI 연결 상태는 이번 문서 작업의 검증 범위 밖이다.
+- 원격 검증 — `c864016` 커밋을 `origin/main`에 푸시 완료. 비로그인 Chrome으로 공개 GitHub README를 열어 제목과 이미지 9/9 원본 로딩(모두 naturalWidth > 0)을 확인했다. 최초 GitHub 검사 중 DOM 재구성으로 요소가 분리되어 재시도했고 networkidle 이후 통과했다. `local-assets/screenshots/2026-12-01-readme-tour/github-readme-desktop.png`(1440×1000), `github-readme-mobile.png`(390×844)를 각각 직접 열어 README 제목·소개·이미지 렌더링을 확인했다.
+- 남은 항목 — 이번 README 작업 없음. AI 연결 상태는 이번 문서 작업의 검증 범위 밖이다.
