@@ -1581,3 +1581,20 @@
   - 대화 캡처는 격리 세션이어서 대기 상태를 유지하며 위 실제 요청 발췌로 기록한다.
 - 남은 항목 — `video/process/audio_request.json` 작성 및 Gemini TTS(`Charon`) 18클립 선(先)생성·실측 검수, `P01~P10` 전체 구현 및 HeyGen BGM 믹스 후 `local-assets/video/process.mp4` 고화질 렌더링.
 - 변경 파일 — `video/PROCESS-PLAN.md`, `video/CHECKLIST.md`, `video/README.md`, `PROMPTS.md`.
+
+## 2026-12-01-readme-tour
+
+- 실제 요청 — “이 깃을 들어온 사람들이 이미지를 보고 바로 이 앱이 어떤 앱인지 알 수 있는 소개 이미지를 앱에서 확인하여 이미지 캡쳐 후 readme 작성 후 커밋 푸시 해줘”; 추가 지시 “codex --yolo”.
+- 변경 이유·내용 — 과제 저장소 설명으로 시작하던 README를 앱 이름·대상·체험 링크·실제 화면 중심 소개로 변경. 인물 소개 → 하루 체험 → 돌아보기 → 글쓰기·완성 편지 순서와 인물 목록 접기, 모바일 2장을 배치했다. 기존 아키텍처·개발 기록·영상 링크 안내는 보존했다.
+- 촬영·검증 — 2026-12-01 21:41~21:45 KST, 배포 주소 `https://onischool.net/anotherday/`를 별도 Chrome 세션에서 열어 Playwright로 PNG 11장을 저장하고 각각 직접 열어 확인했다. 데스크톱 1440×960 CSS px × DPR 2, 모바일 390×844 × DPR 2. 홈·캐릭터 목록·코피 소개·아침 진입을 실제 버튼으로 확인했고, 이미지·폰트 로딩 후 촬영했다. 글자와 대화 버튼 가림 없음; 긴 작성 화면은 상단 뷰포트, 인물 목록·전체 완성 화면은 전체 페이지를 촬영했다. 완성 편지는 문서 요소만 별도 촬영하여 README에서 읽기 쉽게 배치했다. JS pageerror 0건, README 이미지 상대 경로 9/9 실존, `git diff --check -- README.md PROMPTS.md conversations/README.md` 확인.
+- 예시 데이터·검증 한계 — 돌아보기·질문/조사·작성·완성 화면은 공개용 선택 기록과 문장을 별도 세션의 localStorage에 넣어 앱이 렌더링했다. README에도 소개용 예시임을 명시했다. 실제 학생 정보·제출물은 사용하지 않았고 갤러리 제출은 하지 않았다. API 모의 응답·차단 없음. 새 세션의 조사 화면에서 ‘AI가 연결되어 있지 않아요’ 안내를 관찰했으며 이번 촬영을 실제 AI 응답 검증으로 취급하지 않는다. 앱 소스·UI 변경 없는 문서 전용 작업이므로 개발 전후·빈 화면·강제 오류 상태 재검증은 비대상; 앱 개선 CHECKLIST 행은 추가하지 않았다.
+- 원본 — `local-assets/screenshots/2026-12-01-readme-tour/` (아래 파일명, 픽셀 크기, bytes). 공개 선별 9장은 동일 PNG를 [screenshots/2026-12-01-readme-tour/](screenshots/2026-12-01-readme-tour/)에 복사했다. 조사 화면과 긴 완성 페이지는 로컬만 보존했다.
+  - `01-home-desktop.png` 2880×1920 / 1,699,082; `01-home-mobile.png` 780×1688 / 596,791.
+  - `02-characters-desktop.png` 2880×3344 / 4,234,808; `03-profile-desktop.png` 2880×1920 / 1,570,503.
+  - `04-scene-desktop.png` 2880×1920 / 1,544,149; `04-scene-mobile.png` 780×1688 / 571,426.
+  - `05-reflect-desktop.png` 2880×1920 / 1,326,453; `06-research-desktop.png` 2880×1920 / 1,374,920.
+  - `07-writing-desktop.png` 2880×1920 / 1,346,165; `08-letter-desktop.png` 2880×4512 / 1,632,276; `09-letter-detail.png` 1320×1560 / 237,845.
+- 대화 증거 — 2026-12-01 21:41 KST, `local-assets/conversations/2026-12-01-readme-tour/full-screen.png`(전체 모니터 원본, 4,124,044 bytes) 및 `paseo-monitor.png`(Paseo 모니터만 1920×1080, 238,001 bytes). 직접 열어 오른쪽 README 촬영 결정과 왼쪽 별도 영상 작업을 확인했다. 개인 로컬 경로와 작업 목록이 보여 공개 선별본은 만들지 않았다.
+- 실패·복구 — 최초 샌드박스 문서 읽기 거부 후 사용자가 권한 설정 변경. node_repl의 기본 Chrome·Playwright 브라우저 경로 부재, 이어 명시적 Chrome 실행 시 `ERR_NETWORK_ACCESS_DENIED`; 일반 셸의 설치된 Chrome 실행으로 배포 HTTP 200 및 캡처 성공. README 끝 빈 줄 검사 경고는 제거했다.
+- 변경 파일 — `README.md`, `PROMPTS.md`, `conversations/README.md`, 공개 PNG 9장. 동시에 진행되는 `video/process/`와 `paseo.json`은 이번 커밋에서 제외한다.
+- 남은 항목 — 커밋·푸시 후 공개 GitHub README 이미지 로딩 확인. AI 연결 상태는 이번 문서 작업의 검증 범위 밖이다.

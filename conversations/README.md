@@ -64,3 +64,7 @@ Paseo의 대화·코드 작업·실행 결과가 함께 보이는 실제 창을 
 ## 영상 수정 판단 — 2026-11-28-trailer-kofi-conti-v4
 
 [PROMPTS.md 기록](../PROMPTS.md#2026-11-28-trailer-kofi-conti-v4). v3.1 트레일러를 함께 보고 콘티 v4(69.5초)로 고친 대화와, 같은 콘티를 다른 에이전트가 구현·렌더한 칸이 Paseo 2분할에 나란히 보인다. ![콘티 v4 대화](../screenshots/conversations/2026-11-28-trailer-kofi-conti-v4/paseo-conti-v4-review.png)
+
+## 앱 소개 구성 — 2026-12-01-readme-tour
+
+[작업 기록](../PROMPTS.md#2026-12-01-readme-tour). GitHub 방문자가 실제 화면으로 앱을 이해하도록 README를 인물 선택·체험·돌아보기·글쓰기 순서로 구성했다. 2026-12-01 21:41 KST Paseo 모니터 캡처(1920×1080)는 `local-assets/conversations/2026-12-01-readme-tour/paseo-monitor.png`에 보존했다. 로컬 경로·작업 목록이 보여 공개 선별은 하지 않았다. [README 소개 화면](../README.md#화면으로-따라가는-수업).
